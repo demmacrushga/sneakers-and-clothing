@@ -1,40 +1,194 @@
 /* The look comes from style.css, the same as every other page.
    These are only the few things the thrift page has that the others do not. */
 
-/* Clothes on a rail, in the spot where the home page has the sneaker. */
-.rail {
+/* ---------- Heading and countdown ---------- */
+.hero { overflow: hidden; }
+.thrift-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; padding-top: 28px; }
+.thrift-top > div:first-child { flex: 1 1 460px; }
+.thrift-top h1 { max-width: 13ch; }
+.thrift-top h1 + p { margin-top: 16px; font-size: 1.15rem; }
+.thrift-top .hero-text { padding: 0; }
+.thrift-top #drop { margin: 0; }
+
+/* ---------- The rail ---------- */
+#rail {
+  --size: clamp(210px, 23vw, 310px);          /* width and height of one hanging piece */
   position: relative;
-  display: flex;
-  align-self: center;
-  margin-right: calc(-1 * var(--edge));     /* the rail runs off the edge of the screen */
-  overflow: hidden;
+  margin: 20px calc(-1 * var(--edge)) 0;
+  padding: 0 var(--edge);
 }
-.rail::before {
+#rail::before {                               /* the metal bar */
   content: "";
   position: absolute;
-  top: 11px;
-  left: 0;
-  right: 0;
-  height: 9px;
-  border-radius: 9px 0 0 9px;
+  top: calc(20px + var(--size) * 0.075);
+  left: var(--edge);
+  right: var(--edge);
+  height: 8px;
+  border-radius: 8px;
   background: var(--ink);
 }
-.hero .rail img {                           /* switches off the sneaker's step */
+#rail-track {
   position: relative;
-  flex: none;
-  width: 47%;
-  margin: 0 -3%;
+  display: flex;
+  justify-content: safe center;               /* centred, unless there are too many to fit */
+  margin: 0;
+  padding: 20px 0 36px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+}
+#rail-track li { flex: 0 0 max(25%, var(--size)); display: grid; justify-items: center; }
+#rail-track button { display: grid; justify-items: center; padding: 0 0 8px; border: 0; border-radius: 16px; background: none; }
+#rail-track button b { font-size: 1.15rem; }
+#rail-track button b + span { font-weight: 400; }
+
+.hung { position: relative; display: block; width: var(--size); height: var(--size); }
+.hero .hung img, .hung img {                  /* also switches off the sneaker's step */
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  object-position: top;
   rotate: none;
   animation: none;
 }
-.card .media { background: #ffedb8; }
+/* A normal photo hangs under a drawn hanger. */
+.print svg { position: absolute; top: 3%; left: 20%; width: 60%; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.hero .print img, .print img { position: absolute; top: 22%; left: 19%; width: 62%; height: 68%; object-fit: cover; object-position: center; border-radius: 14px; }
+
+/* The turn. perspective() makes the far side look smaller, so a flat picture looks 3D. */
+#rail .hung { transform: perspective(800px) rotateY(36deg); transform-origin: 50% 7.5%; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+#rail li > .hung:hover, #rail button:hover .hung, #rail button:focus-visible .hung { transform: perspective(800px) rotateY(12deg); }
+@media (hover: none) {                        /* phones and tablets have no pointer */
+  #rail .front .hung { transform: perspective(800px) rotateY(12deg); }
+}
+
+.arrow {
+  position: absolute;
+  z-index: 1;
+  top: calc(20px + var(--size) * 0.5);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--sun);
+}
+.arrow[hidden] { display: none; }
+.arrow:hover { background: var(--paper); }
+.arrow svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.arrow.back { left: max(12px, calc(var(--edge) - 24px)); }
+.arrow.next { right: max(12px, calc(var(--edge) - 24px)); }
+
+/* ---------- The close-up ---------- */
+#look {
+  --size: min(52dvh, 86vw, 480px);
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 20px var(--edge) 28px;
+  border: 0;
+  background: color-mix(in srgb, var(--sun) 84%, transparent);
+  backdrop-filter: blur(12px);                /* the page behind goes out of focus */
+  color: var(--ink);
+  text-align: center;
+}
+#look::backdrop { background: none; }
+#look-close { position: absolute; z-index: 1; top: 18px; right: var(--edge); height: 46px; padding: 0 20px; border: 2px solid var(--ink); border-radius: 999px; background: none; }
+#look-close:hover { background: var(--paper); }
+#look-stage { display: grid; justify-items: center; }
+#look[open] #look-stage { animation: arrive 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes arrive { from { transform: perspective(1000px) translateY(40px) rotateY(50deg) scale(0.7); opacity: 0; } }
+#look h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+#look-details { margin-top: 8px; white-space: pre-line; }
+#look-sides { display: inline-flex; margin-top: 14px; padding: 4px; border-radius: 12px; background: var(--paper); }
+#look-sides[hidden] { display: none; }
+#look-sides button { height: 44px; padding: 0 24px; border: 0; border-radius: 9px; background: none; }
+#look-sides button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#look-actions { display: grid; max-width: 300px; margin: 16px auto 0; }
+#look-tags { position: absolute; z-index: 1; top: 0; left: calc(50% + var(--size) * 0.5 + 24px); display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; }
+#look-tags li {
+  position: relative;
+  margin-top: 110px;
+  padding: 34px 14px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--sun);
+  font-weight: 700;
+  transform-origin: 50% -110px;               /* swings from the top of its string */
+  animation: swing 3s ease-in-out infinite alternate;
+}
+#look-tags li + li { margin-top: 140px; animation-delay: -1.4s; }
+#look-tags li::before { content: ""; position: absolute; bottom: calc(100% - 18px); left: calc(50% - 1px); width: 2px; height: 160px; background: var(--ink); }
+#look-tags li::after { content: ""; position: absolute; top: 12px; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--sun); }
+@keyframes swing { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+/* ---------- Pieces ---------- */
+.card .media { background: color-mix(in srgb, var(--sun) 35%, white); }
 .details { white-space: pre-line; }         /* keeps each detail on its own line */
 #pieces .empty { grid-column: 1 / -1; font-size: 1.2rem; }
 #filters { margin-top: 24px; }
 
+/* ---------- Footer ---------- */
+#how-to-order { padding-bottom: 64px; }
+.site-foot { display: block; margin: 0; padding: 56px var(--edge) 92px; background: var(--ink); color: var(--paper); font-weight: 400; }
+.site-foot :focus-visible { outline-color: var(--sun); }
+.foot-columns { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1fr; gap: 36px 28px; }
+.foot-name { margin-bottom: 8px; font: 800 1.2rem/1.1 "Anybody", "Arial Black", sans-serif; font-stretch: 125%; }
+.site-foot h2 { margin-bottom: 6px; color: var(--sun); font: 700 1rem "Figtree", sans-serif; }
+.site-foot nav a { display: block; width: fit-content; padding: 8px 0; text-decoration: none; }
+.site-foot a:hover { text-decoration: underline; }
+.foot-rules { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 48px; margin-top: 40px; }
+.foot-rules p { max-width: 44ch; }
+.pay { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+.pay li { padding: 6px 14px; border-radius: 8px; background: var(--paper); color: var(--ink); font-weight: 700; }
+.foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 0.3); }
+.foot-end a { padding: 10px 0; }
+
+/* The chat button in the corner. The footer leaves room for it at the bottom. */
+.chat {
+  position: fixed;
+  z-index: 3;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 20px 0 16px;
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+.chat:hover { background: var(--ink); }
+.chat svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+
+@media (max-width: 1000px) {
+  #look { --size: min(46dvh, 86vw, 480px); }
+  /* The tags sit under the close button, without strings. */
+  #look-tags { position: static; justify-content: center; margin: 56px 0 4px; }
+  #look-tags li, #look-tags li + li { margin: 0; padding: 6px 14px; animation: none; }
+  #look-tags li::before, #look-tags li::after { content: none; }
+}
+
 @media (max-width: 700px) {
-  .hero-body { padding-bottom: 28px; }
-  .rail { margin-left: calc(-1 * var(--edge)); margin-top: 24px; }
-  .hero .rail img { width: 46%; }
+  .thrift-top { padding-top: 20px; }
+  .thrift-top > div:first-child { flex-basis: 100%; }
+  #rail { --size: 62vw; padding: 0; }
+  #rail::before { left: 0; right: 0; border-radius: 0; }
+  #rail-track { padding-inline: 19vw; justify-content: flex-start; } /* lets the first and last reach the middle */
   main { padding-top: 56px; }
+  .foot-columns { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rail .hung { transition: none; }
+  #look[open] #look-stage, #look-tags li { animation: none; }
 }

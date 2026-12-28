@@ -2,6 +2,9 @@
 
 document.getElementById("shop-name").textContent = SHOP.name;
 document.getElementById("shop-whatsapp").href = `https://wa.me/${SHOP.whatsapp}`;
+document.getElementById("chat").href = chatLink("Hi! I have a question about your thrift: ");
+document.getElementById("foot-name").textContent = SHOP.name;
+document.getElementById("foot-year").textContent = `© ${new Date().getFullYear()} ${SHOP.name}`;
 
 const box = document.getElementById("pieces");
 const mould = document.getElementById("piece");
@@ -16,6 +19,10 @@ function isNew(piece) {
   const age = Date.now() - new Date(piece.added + "T00:00");
   return age >= 0 && age < 7 * 24 * 60 * 60 * 1000; // 7 days in milliseconds
 }
+
+// The WhatsApp link for one piece. rail.js uses it too.
+const askLink = (piece) =>
+  chatLink(`Hi! Is this thrift piece still available? ${piece.name}, size ${piece.size}, ${SHOP.currency} ${piece.price}`);
 
 // 1. Copy the mould and fill it in for one piece.
 function makePiece(piece) {
@@ -44,7 +51,7 @@ function makePiece(piece) {
   setUpAddButton(card.querySelector(".add"), piece); // from bag.js
 
   const ask = card.querySelector(".ask");
-  ask.href = chatLink(`Hi! Is this thrift piece still available? ${piece.name}, size ${piece.size}, ${price}`);
+  ask.href = askLink(piece);
   ask.setAttribute("aria-label", `Order on WhatsApp: ${piece.name}`);
   return card;
 }

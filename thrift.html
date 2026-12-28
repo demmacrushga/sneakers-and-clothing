@@ -21,10 +21,12 @@
   <script src="parts.js"></script>
 
   <section class="hero">
-    <div class="hero-body">
-      <div class="hero-text">
+    <div class="thrift-top">
+      <div>
         <h1>One of each. New every week.</h1>
         <p>Thrifted clothes, picked by hand. KNUST, Kumasi. Delivery or pickup.</p>
+      </div>
+      <div class="hero-text">
         <div id="drop" role="timer" hidden>
           <p id="drop-label"></p>
           <div class="clock">
@@ -35,13 +37,26 @@
           </div>
         </div>
       </div>
-      <div class="rail" aria-hidden="true">
-        <img src="images/thrift/top-stripe.svg" alt="">
-        <img src="images/thrift/hoodie-moss.svg" alt="">
-        <img src="images/thrift/hoodie-coral.svg" alt="">
-      </div>
+    </div>
+
+    <!-- rail.js hangs your newest pieces here. -->
+    <div id="rail" role="region" aria-label="Newest pieces">
+      <button class="arrow back" type="button" aria-label="Previous piece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <ul id="rail-track"></ul>
+      <button class="arrow next" type="button" aria-label="Next piece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </section>
+
+  <!-- The close-up. It stays hidden until you tap a piece on the rail. -->
+  <dialog id="look" aria-labelledby="look-name">
+    <button id="look-close" type="button">Close</button>
+    <ul id="look-tags"></ul>
+    <div id="look-stage"></div>
+    <h2 id="look-name"></h2>
+    <p id="look-details"></p>
+    <div id="look-sides"><button type="button">Front</button><button type="button">Back</button></div>
+    <div id="look-actions"></div>
+  </dialog>
 
   <main>
     <h2>In stock now</h2>
@@ -63,15 +78,61 @@
     <h2>How thrift works</h2>
     <ol>
       <li><h3>Ask for the piece</h3><p>Tap “Order on WhatsApp” under it. The first person to pay gets it.</p></li>
-      <li><h3>Check the fit</h3><p>Thrift sizes vary, so compare the measurements with something you own.</p></li>
+      <li><h3>Check the fit</h3><p>Thrift sizes vary, so compare the measurements with something you own. There are no returns.</p></li>
       <li><h3>Make your payment</h3><p>Pay once I have confirmed the piece is still here.</p></li>
       <li><h3>Send your delivery details</h3><p>Your name, phone number and where to deliver, or say you'll pick up.</p></li>
     </ol>
-    <footer>
-      <a id="shop-whatsapp">Message me on WhatsApp</a>
-      <p>Snap @edithnot_edit, @heyedithhhh</p>
-    </footer>
   </section>
+
+  <footer class="site-foot">
+    <div class="foot-columns">
+      <div>
+        <p class="foot-name" id="foot-name"></p>
+        <p>KNUST, Kumasi</p>
+        <p>Delivery or pickup</p>
+      </div>
+      <nav aria-labelledby="foot-shop">
+        <h2 id="foot-shop">Shop</h2>
+        <a href="index.html">Home</a>
+        <a href="thrift.html">Thrift</a>
+        <a href="shop.html">Whole shop</a>
+      </nav>
+      <nav aria-labelledby="foot-help">
+        <h2 id="foot-help">Get help</h2>
+        <a href="#how-to-order">How thrift works</a>
+        <a id="shop-whatsapp">Message me on WhatsApp</a>
+      </nav>
+      <nav aria-labelledby="foot-snap">
+        <h2 id="foot-snap">Snapchat</h2>
+        <a href="https://www.snapchat.com/add/edithnot_edit">@edithnot_edit</a>
+        <a href="https://www.snapchat.com/add/heyedithhhh">@heyedithhhh</a>
+      </nav>
+    </div>
+    <div class="foot-rules">
+      <div>
+        <h2>Returns</h2>
+        <p>No returns on thrift pieces. Check the size, photos and any flaw before you pay.</p>
+      </div>
+      <div>
+        <h2>I accept</h2>
+        <ul class="pay">
+          <li>MTN MoMo</li>
+          <li>Telecel Cash</li>
+          <li>AirtelTigo Money</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-end">
+      <p id="foot-year"></p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Stays in the corner while you scroll. -->
+  <a class="chat" id="chat" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/></svg>
+    Chat
+  </a>
 
   <!-- A mould for one piece, using the same card style as the shop. -->
   <template id="piece">
@@ -89,5 +150,6 @@
   <script src="items.js"></script>
   <script src="bag.js"></script>
   <script src="thrift.js"></script>
+  <script src="rail.js"></script>
 </body>
 </html>
