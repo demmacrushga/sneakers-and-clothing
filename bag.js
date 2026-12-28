@@ -24,7 +24,7 @@ try {
 }
 
 // Drop anything that has sold or left the shop since the last visit.
-const findItem = (line) => PRODUCTS.find((item) => keyOf(item) === line.key && !item.sold);
+const findItem = (line) => ALL_ITEMS.find((item) => keyOf(item) === line.key && !item.sold);
 const before = bag.length;
 bag = bag.filter(findItem);
 if (bag.length < before) bagNote.textContent = "Something in your bag has sold, so I took it out.";
@@ -78,7 +78,7 @@ function drawBag() {
     const row = document.createElement("li");
 
     const photo = document.createElement("img");
-    photo.src = "images/" + encodeURIComponent(item.photo);
+    photo.src = photoPath(item);
     photo.alt = "";
 
     const words = document.createElement("div");

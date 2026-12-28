@@ -10,9 +10,12 @@ const cardTemplate = document.getElementById("card-template");
 document.getElementById("shop-name").textContent = SHOP.name;
 document.getElementById("shop-whatsapp").href = `https://wa.me/${SHOP.whatsapp}`;
 
+// The whole shop page also shows and searches the thrift pieces (see items.js).
+const items = document.getElementById("catalogue") ? ALL_ITEMS : PRODUCTS;
+
 // Split the list in two. "!" means "not".
-const forSale = PRODUCTS.filter((item) => !item.sold);
-const sold = PRODUCTS.filter((item) => item.sold);
+const forSale = items.filter((item) => !item.sold);
+const sold = items.filter((item) => item.sold);
 
 // 2. The list of brands, made from the items themselves.
 //    A Set throws away duplicates, so each brand appears once.
@@ -48,7 +51,7 @@ function makeCard(item) {
   const card = cardTemplate.content.cloneNode(true);
 
   const photo = card.querySelector("img");
-  photo.src = "images/" + encodeURIComponent(item.photo);
+  photo.src = photoPath(item);
   photo.alt = item.name;
   if (!item.photo.endsWith(".svg")) photo.className = "drift";
 
@@ -75,7 +78,8 @@ function makeCard(item) {
   card.querySelector(".price").textContent = `${SHOP.currency} ${item.price}`;
 
   // Keep only the details this item really has, then join them with a comma.
-  const details = [item.size && `Size ${item.size}`, item.colours, item.boxed && "with box"].filter(Boolean);
+  const details = [item.size && `Size ${item.size}`, item.colours, item.boxed && "with box",
+    item.measures, item.flaw && `Flaw: ${item.flaw}`].filter(Boolean);
   card.querySelector(".details").textContent = details.join(", ");
 
   setUpAddButton(card.querySelector(".add"), item); // from bag.js
@@ -114,21 +118,7 @@ function matches(item) {
     if (picked[title] && !read(item).includes(picked[title])) return false;
   }
 
-  // Lower case on both sides, so "RUNNER" finds "Runner".
-  const text = `${item.brand} ${item.name} ${item.colours || ""} ${item.size ? "size " + item.size : ""}`.toLowerCase();
-  let typed = searchBox.value.toLowerCase();
-
-  // "size l" must mean exactly size L, not every word with an L in it.
-  const sizeAsked = typed.match(/\bsize (\w+)/);
-  if (sizeAsked) {
-    if ((item.size || "").toLowerCase() !== sizeAsked[1]) return false;
-    typed = typed.replace(sizeAsked[0], "");
-  }
-
-  const words = typed.split(/\s+/);
-
-  // Every word must be there, in any order: "runner mint" finds "Mint Runner".
-  return words.every((word) => text.includes(word));
+  return fitsSearch(item, searchBox.value); // from items.js
 }
 
 const LETTER_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "XXXL"];

@@ -1,5 +1,4 @@
-// The thrift page. THRIFT comes from thrift-items.js, SHOP from products.js,
-// and chatLink from bag.js.
+// The thrift page. SHOP comes from products.js, chatLink from bag.js.
 
 document.getElementById("shop-name").textContent = SHOP.name;
 document.getElementById("shop-whatsapp").href = `https://wa.me/${SHOP.whatsapp}`;
@@ -7,12 +6,11 @@ document.getElementById("shop-whatsapp").href = `https://wa.me/${SHOP.whatsapp}`
 const box = document.getElementById("pieces");
 const mould = document.getElementById("piece");
 
-const photoPath = (piece) => "images/thrift/" + encodeURIComponent(piece.photo);
+const searchBox = document.getElementById("search");
 
-// Newest first. Dates written YEAR-MONTH-DAY sort correctly as plain text.
-const newestFirst = [...THRIFT].sort((a, b) => (b.added || "").localeCompare(a.added || ""));
-const available = newestFirst.filter((piece) => !piece.sold);
-const gone = newestFirst.filter((piece) => piece.sold);
+// THRIFT_PIECES and photoPath come from items.js.
+const available = THRIFT_PIECES.filter((piece) => !piece.sold);
+const gone = THRIFT_PIECES.filter((piece) => piece.sold);
 
 function isNew(piece) {
   const age = Date.now() - new Date(piece.added + "T00:00");
@@ -43,7 +41,9 @@ function makePiece(piece) {
     piece.flaw && `Flaw: ${piece.flaw}`,
   ].filter(Boolean).join("\n"); // \n starts a new line
 
-  const ask = card.querySelector(".order");
+  setUpAddButton(card.querySelector(".add"), piece); // from bag.js
+
+  const ask = card.querySelector(".ask");
   ask.href = chatLink(`Hi! Is this thrift piece still available? ${piece.name}, size ${piece.size}, ${price}`);
   ask.setAttribute("aria-label", `Order on WhatsApp: ${piece.name}`);
   return card;
@@ -89,7 +89,7 @@ function makeFilters() {
 
 // 3. Draw the pieces.
 function show() {
-  const found = available.filter((piece) =>
+  const found = available.filter((piece) => fitsSearch(piece, searchBox.value) &&
     Object.values(FILTERS).every((field) => !picked[field] || piece[field] === picked[field]));
   if (available.length === 0) {
     const empty = document.createElement("p");
@@ -98,13 +98,33 @@ function show() {
     box.replaceChildren(empty);
     return;
   }
+  addButtons.clear(); // forget the buttons from the last drawing
   box.replaceChildren(...found.map(makePiece));
-  document.getElementById("count").textContent =
-    `${found.length} ${found.length === 1 ? "piece" : "pieces"}`;
+  markButtons();
+  const count = document.getElementById("count");
+  count.textContent = found.length === 0
+    ? "No thrift piece matches. "
+    : `${found.length} ${found.length === 1 ? "piece" : "pieces"}`;
+  if (found.length === 0 && searchBox.value.trim()) {
+    const link = document.createElement("a");
+    link.href = "shop.html?q=" + encodeURIComponent(searchBox.value.trim());
+    link.textContent = "Search the whole shop";
+    count.append(link);
+  }
 }
 
 makeFilters();
 show();
+
+// Search as you type. If the rail is empty, the search goes to the whole shop as usual.
+if (available.length > 0) {
+  searchBox.addEventListener("input", show);
+  document.getElementById("search-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    searchBox.blur(); // hides the phone keyboard
+    document.getElementById("count").scrollIntoView({ block: "center" });
+  });
+}
 document.getElementById("ask").href = chatLink("Hi! I'm looking for a thrift piece. Item, size and budget: ");
 
 // 4. The moving row of sold pieces, the same as on the home page.
