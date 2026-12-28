@@ -36,26 +36,236 @@ const SHOP = {
 // To add an item: copy one whole { ... }, block, paste it, change the words.
 // Do not forget the comma after the closing }.
 //
-// THESE ARE EXAMPLES with made-up names and prices. Replace them all
-// before you share the site.
+// Pairs tagged boxed: true come with a box. Box for other pairs: GHC 20.
 const PRODUCTS = [
-  { brand: "Thrift", name: "Stripe Long Sleeve", price: 80,  size: "M",  added: "2026-12-27", photo: "top-stripe.svg",   colours: "Cream, Blue" },
-  { brand: "Thrift", name: "Denim Jorts",        price: 90,  size: "32", added: "2026-12-27", photo: "jorts-denim.svg",  colours: "Blue" },
-  { brand: "Thrift", name: "Moss Hoodie",        price: 130, size: "L",  added: "2026-12-26", photo: "hoodie-moss.svg",  colours: "Green" },
-  { brand: "Thrift", name: "Coral Hoodie",       price: 130, size: "XL", added: "2026-12-14", photo: "hoodie-coral.svg", colours: "Orange, Red" },
-  { brand: "Thrift", name: "Black Jorts",        price: 90,  size: "34", added: "2026-12-14", photo: "jorts-black.svg",  colours: "Black" },
-  { brand: "Thrift", name: "Plum Long Sleeve",   price: 80,  size: "S",  added: "2026-12-14", photo: "top-plum.svg",     colours: "Purple, Pink" },
-  { brand: "Thrift", name: "Red Long Sleeve",    price: 80,  size: "M",  added: "2026-12-14", photo: "top-red.svg",      colours: "Red", sold: true },
-  { brand: "Thrift", name: "Sky Hoodie",         price: 120, size: "M",  added: "2026-12-14", photo: "hoodie-sky.svg",   colours: "Blue", sold: true },
-  { brand: "Thrift", name: "Khaki Jorts",        price: 85,  size: "30", added: "2026-12-14", photo: "jorts-khaki.svg",  colours: "Khaki", sold: true },
+  // --- Air Force ---
+  { brand: "Air Force", name: "Halloween Air Force", price: 290, photo: "halloween-air-force.jpg", colours: "Black, Green" },
+  { brand: "Air Force", name: "Nike Air Force Batman", price: 300, photo: "nike-air-force-batman.jpg", colours: "Grey, Cream" },
+  { brand: "Air Force", name: "Nike Air Force Black", price: 250, photo: "nike-air-force-black.jpg", colours: "Black" },
+  { brand: "Air Force", name: "Nike Air Force Black Long", price: 270, photo: "nike-air-force-black-long.jpg", colours: "Black" },
+  { brand: "Air Force", name: "Nike Air Force Cream and Ash", price: 300, photo: "nike-air-force-cream-and-ash.jpg", colours: "Cream, Grey" },
+  { brand: "Air Force", name: "Nike Air Force Red Big Lace", price: 280, photo: "nike-air-force-red-big-lace.jpg", colours: "Red" },
+  { brand: "Air Force", name: "Nike Air Force Suede", price: 280, photo: "nike-air-force-suede.jpg", colours: "Black, Red" },
+  { brand: "Air Force", name: "Nike Air Force Venom", price: 280, photo: "nike-air-force-venom.jpg", colours: "Black" },
+  { brand: "Air Force", name: "Nike Air Force White", price: 230, photo: "nike-air-force-white.jpg", colours: "White" },
+  { brand: "Air Force", name: "Nike Air Force White High", price: 300, photo: "nike-air-force-white-high.jpg", colours: "White" },
+  { brand: "Air Force", name: "Nike Air Force Zebra", price: 280, photo: "nike-air-force-zebra.jpg", colours: "Black, White" },
+  { brand: "Air Force", name: "PSG Air Force", price: 280, photo: "psg-air-force.jpg", colours: "White, Blue, Grey" },
+  { brand: "Air Force", name: "Nike Air Force British Cacao", price: 250, photo: "nike-air-force-british-cacao.jpg", colours: "Cream, Brown, Red" },
+  { brand: "Air Force", name: "Nike Air Force Labubu", price: 300, photo: "nike-air-force-labubu.jpg", colours: "Cream, Brown" },
+  { brand: "Air Force", name: "Air Force Peace and Love", price: 270, photo: "air-force-peace-and-love.jpg", colours: "Cream, Brown, Blue" },
+  { brand: "Air Force", name: "Dior Air Force", price: 250, photo: "dior-air-force.jpg", colours: "White, Black, Brown" },
+  { brand: "Air Force", name: "Golden Goose Force", price: 250, photo: "golden-goose-force.jpg", colours: "White, Grey, Brown" },
+  { brand: "Air Force", name: "Gucci Air Force", price: 250, photo: "gucci-air-force.jpg", colours: "Cream, Green" },
+  { brand: "Air Force", name: "Nike Air Force Concrete Boys", price: 250, photo: "nike-air-force-concrete-boys.jpg", colours: "Green, Yellow, Red" },
+  { brand: "Air Force", name: "Nike Air Force 1 Brown Suede", price: 330, photo: "nike-air-force-1-brown-suede.jpg", colours: "Brown" },
+  { brand: "Air Force", name: "Air Force 1 Big Lace White", price: 300, photo: "air-force-1-big-lace-white.jpg", colours: "White" },
+  { brand: "Air Force", name: "Air Force 1 Big Lace Black", price: 300, photo: "air-force-1-big-lace-black.jpg", colours: "Black" },
+  { brand: "Air Force", name: "Nike Air Flea Cactus", price: 280, photo: "nike-air-flea-cactus.jpg", colours: "Black, White" },
 
-  { brand: "Runners",   name: "Cobalt Runner",       price: 100, photo: "runner-cobalt.svg", colours: "Blue, Orange" },
-  { brand: "Runners",   name: "Mint Runner",         price: 100, photo: "runner-mint.svg",   colours: "White, Green" },
-  { brand: "Runners",   name: "Berry Runner",        price: 110, photo: "runner-berry.svg",  colours: "Red, Pink" },
-  { brand: "High tops", name: "Plum High Top",       price: 150, photo: "high-plum.svg",     colours: "Purple, Pink", boxed: true },
-  { brand: "High tops", name: "Sun High Top",        price: 150, photo: "high-sun.svg",      colours: "Yellow, Orange" },
-  { brand: "High tops", name: "Ice High Top",        price: 160, photo: "high-ice.svg",      colours: "White, Blue" },
-  { brand: "Courts",    name: "Pine Court Low",      price: 120, photo: "court-pine.svg",    colours: "White, Green" },
-  { brand: "Courts",    name: "Rose Court Low",      price: 120, photo: "court-rose.svg",    colours: "Pink, White", boxed: true },
-  { brand: "Courts",    name: "Ink Court Low",       price: 120, photo: "court-ink.svg",     colours: "Black, Orange" },
+  // --- Nike Dunks ---
+  { brand: "Nike Dunks", name: "Nike SB Dunk Low Neckface", price: 450, photo: "nike-sb-dunk-low-neckface.jpg", colours: "Black", boxed: true },
+  { brand: "Nike Dunks", name: "Nike SB Dunk Powerpuff Girls Blue", price: 450, photo: "nike-sb-dunk-powerpuff-girls-blue.jpg", colours: "Blue, Yellow", boxed: true },
+  { brand: "Nike Dunks", name: "Nike SB Dunk Powerpuff Girls Pink", price: 450, photo: "nike-sb-dunk-powerpuff-girls-pink.jpg", colours: "Pink, Orange", boxed: true },
+  { brand: "Nike Dunks", name: "Nike SB Dunk Powerpuff Girls Green", price: 450, photo: "nike-sb-dunk-powerpuff-girls-green.jpg", colours: "Green, Black", boxed: true },
+  { brand: "Nike Dunks", name: "Nike Dunks SB J Pack Shadow", price: 310, photo: "nike-dunks-sb-j-pack-shadow.jpg", colours: "Black, White" },
+  { brand: "Nike Dunks", name: "Nike SB Dunk Midnight Navy", price: 280, photo: "nike-sb-dunk-midnight-navy.jpg", colours: "White, Blue" },
+  { brand: "Nike Dunks", name: "Nike SB Dunk Omoto Katsuhiro", price: 280, photo: "nike-sb-dunk-omoto-katsuhiro.jpg", colours: "Cream, Brown" },
+  { brand: "Nike Dunks", name: "Nike Dunks SB Photon Dust", price: 300, photo: "nike-dunks-sb-photon-dust.jpg", colours: "White, Grey" },
+  { brand: "Nike Dunks", name: "Nike Brown & Pink", price: 300, photo: "nike-brown-and-pink.jpg", colours: "Brown, Pink" },
+
+  // --- Jordans ---
+  { brand: "Jordans", name: "Air Jordan 4", price: 320, photo: "air-jordan-4.jpg", colours: "Grey, Cream, Green, Blue, Pink, Teal, Black, White" }, // Zebra, Cream, Green, Grey, Light Blue, Pink, Royal Blue, Teal, Fear
+  { brand: "Jordans", name: "Air Jordan 12 Jumpman", price: 250, photo: "air-jordan-12-jumpman.jpg", colours: "White, Red, Gold" },
+  { brand: "Jordans", name: "Travis Scott", price: 300, photo: "travis-scott.jpg", colours: "Green, Black, Cream" },
+  { brand: "Jordans", name: "Air Jordan 11", price: 320, photo: "air-jordan-11.jpg", colours: "Grey, Cream, Brown" }, // Cool Grey, Cream & Brown
+  { brand: "Jordans", name: "Air Jordan 3 Black Cat", price: 320, photo: "air-jordan-3-black-cat.jpg", colours: "Black" },
+  { brand: "Jordans", name: "Air Jordan 1 High Union LA Red", price: 330, photo: "air-jordan-1-high-union-la-red.jpg", colours: "Red, White, Black" },
+  { brand: "Jordans", name: "Air Jordan 1 High Union LA Red (Boxed Grade)", price: 500, photo: "air-jordan-1-high-union-la-red.jpg", colours: "Red, White, Black", boxed: true },
+  { brand: "Jordans", name: "Air Jordan 3 Patchwork Olive and Brown", price: 350, photo: "air-jordan-3-patchwork-olive-and-brown.jpg", colours: "Green, Brown, Cream" },
+  { brand: "Jordans", name: "Air Jordan 4 Rare Air Black and Blue", price: 320, photo: "air-jordan-4-rare-air-black-and-blue.jpg", colours: "Black, Blue, Red" },
+  { brand: "Jordans", name: "Air Jordan 1 Low Black & Red", price: 280, photo: "air-jordan-1-low-black-and-red.jpg", colours: "Black, Red" },
+  { brand: "Jordans", name: "Air Jordan 4 Undefeated Olive", price: 350, photo: "air-jordan-4-undefeated-olive.jpg", colours: "Green, Orange, Black" },
+  { brand: "Jordans", name: "Air Jordan 4 Midnight Navy", price: 320, photo: "air-jordan-4-midnight-navy.jpg", colours: "White, Blue, Grey" },
+  { brand: "Jordans", name: "Air Jordan 4 White Cement", price: 320, photo: "air-jordan-4-white-cement.jpg", colours: "White, Grey, Red" },
+  { brand: "Jordans", name: "Air Jordan 4 Black Cat", price: 320, photo: "air-jordan-4-black-cat.jpg", colours: "Black" },
+  { brand: "Jordans", name: "Air Jordan 4 Brick Red", price: 320, photo: "air-jordan-4-brick-red.jpg", colours: "Red, White" },
+  { brand: "Jordans", name: "Air Jordan 5 University Blue", price: 320, photo: "air-jordan-5-university-blue.jpg", colours: "Blue, Black" },
+  { brand: "Jordans", name: "Air Jordan 5 What The", price: 330, photo: "air-jordan-5-what-the.jpg", colours: "Yellow, Red, Purple, Green" },
+  { brand: "Jordans", name: "Air Jordan 5 Wolf Grey", price: 320, photo: "air-jordan-5-wolf-grey.jpg", colours: "Grey" },
+
+  // --- Nike ---
+  { brand: "Nike", name: "Nike TN", price: 280, photo: "nike-tn.jpg", colours: "Black" },
+  { brand: "Nike", name: "Nike TN Essentials", price: 330, photo: "nike-tn-essentials.jpg", colours: "Brown, Cream" },
+  { brand: "Nike", name: "Nike Air Max 95", price: 360, photo: "nike-air-max-95.jpg", colours: "Black, Blue, Green, Orange" }, // Black & Blue, Neon, Dark Army
+  { brand: "Nike", name: "Nike Air Zoom Winflo V2", price: 300, photo: "nike-air-zoom-winflo-v2.jpg", colours: "Black, Red" }, // Black, Black & Red
+  { brand: "Nike", name: "Nike Free Metcon 6", price: 250, photo: "nike-free-metcon-6.jpg", colours: "Black, Green, Yellow" }, // Black, Green, Mustard
+  { brand: "Nike", name: "Nike Air Max 2090 Silhouette", price: 380, photo: "nike-air-max-2090-silhouette.jpg", colours: "Grey, Black, White" },
+  { brand: "Nike", name: "Nike Air Max Ma Manière", price: 360, photo: "nike-air-max-ma-maniere.jpg", colours: "Black, Cream, Pink" },
+  { brand: "Nike", name: "Nike Guide 10 The Athletic", price: 350, photo: "nike-guide-10-the-athletic.jpg", colours: "Black, Grey" },
+  { brand: "Nike", name: "Nike Nocta Hot Step 2 Orange", price: 380, photo: "nike-nocta-hot-step-2-orange.jpg", colours: "Orange" },
+  { brand: "Nike", name: "Nike Nocta Hot Step 2 Black", price: 380, photo: "nike-nocta-hot-step-2-black.jpg", colours: "Black" },
+  { brand: "Nike", name: "Nike Nocta Glide Black & White", price: 320, photo: "nike-nocta-glide-black-and-white.jpg", colours: "Black, White" },
+  { brand: "Nike", name: "Nike Shox R4 White and Blue", price: 380, photo: "nike-shox-r4-white-and-blue.jpg", colours: "White, Blue, Black" },
+  { brand: "Nike", name: "Nike Shox R4 White and Red", price: 380, photo: "nike-shox-r4-white-and-red.jpg", colours: "White, Red, Black" },
+  { brand: "Nike", name: "Nike Shox R4 Black Patterned", price: 380, photo: "nike-shox-r4-black-patterned.jpg", colours: "Black" },
+
+  // --- Adidas ---
+  { brand: "Adidas", name: "Adidas Samba Playboy", price: 350, photo: "adidas-samba-playboy.jpg", colours: "White, Blue", boxed: true },
+  { brand: "Adidas", name: "Adidas Samba Black Hearts", price: 350, photo: "adidas-samba-black-hearts.jpg", colours: "Black, White", boxed: true },
+  { brand: "Adidas", name: "Adidas ZX 2K Boost", price: 300, photo: "adidas-zx-2k-boost.jpg", colours: "Black, Blue, Orange" },
+  { brand: "Adidas", name: "Adidas Samba", price: 310, photo: "adidas-samba.jpg", colours: "Black, White" },
+  { brand: "Adidas", name: "Adidas Campus", price: 280, photo: "adidas-campus.jpg", colours: "Black, Pink, White" }, // Black & Pink Laces, Black & White
+  { brand: "Adidas", name: "Adidas Athletic", price: 250, photo: "adidas-athletic.jpg", colours: "Grey, Black, Yellow" },
+  { brand: "Adidas", name: "Adidas Gazelle", price: 250, photo: "adidas-gazelle.jpg", colours: "Grey" },
+  { brand: "Adidas", name: "Adidas Stan Smith", price: 250, photo: "adidas-stan-smith.jpg", colours: "Black" },
+  { brand: "Adidas", name: "Adidas Superstar", price: 350, photo: "adidas-superstar.jpg", colours: "Black, White" },
+  { brand: "Adidas", name: "Adidas Samba Red Hearts", price: 350, photo: "adidas-samba-red-hearts.jpg", colours: "Pink, Red, White", boxed: true },
+  { brand: "Adidas", name: "Stussy Adidas Samba", price: 350, photo: "stussy-adidas-samba.jpg", colours: "White, Green", boxed: true },
+
+  // --- Converse ---
+  { brand: "Converse", name: "Comme des Garçons High Black", price: 400, photo: "comme-des-garcons-high-black.jpg", colours: "Black, White, Red", boxed: true },
+  { brand: "Converse", name: "Comme des Garçons Low Black", price: 400, photo: "comme-des-garcons-low-black.jpg", colours: "Black, White, Red", boxed: true },
+  { brand: "Converse", name: "Converse Chuck", price: 180, photo: "converse-chuck.jpg", colours: "Black, Maroon, White" },
+  { brand: "Converse", name: "Converse Chuck Double Sole", price: 300, photo: "converse-chuck-double-sole.jpg", colours: "Maroon, Green" }, // Maroon, Olive
+  { brand: "Converse", name: "Converse Run Star Motion", price: 450, photo: "converse-run-star-motion.jpg", colours: "Black, White, Brown" },
+  { brand: "Converse", name: "Converse Tod", price: 380, photo: "converse-tod.jpg", colours: "Green, Cream, White" },
+
+  // --- New Balance ---
+  { brand: "New Balance", name: "New Balance 1000", price: 360, photo: "new-balance-1000.jpg", colours: "Black, Green, Blue, White" }, // All Black, Mallard Green, Tiffany Blue
+  { brand: "New Balance", name: "New Balance 1906R", price: 370, photo: "new-balance-1906r.jpg", colours: "Grey" }, // Castlerock, Moonsign, The Whitaker
+  { brand: "New Balance", name: "New Balance 2000", price: 320, photo: "new-balance-2000.jpg", colours: "Black, Grey, Silver, Blue" }, // Black, Grey, Silver & Blue, Sky Blue
+  { brand: "New Balance", name: "New Balance 480", price: 370, photo: "new-balance-480.jpg", colours: "Grey, White, Blue, Red" }, // Grey, White, Navy & Red
+  { brand: "New Balance", name: "New Balance 740", price: 370, photo: "new-balance-740.jpg", colours: "Silver, Pink, Blue" }, // Silver & Pink, Ocean Blue
+  { brand: "New Balance", name: "New Balance 9060", price: 350, photo: "new-balance-9060.jpg", colours: "Black, Grey, Pink" }, // All Black, Black Phantom, Black & Grey, Grey, Pink
+  { brand: "New Balance", name: "New Balance 1300RC", price: 370, photo: "new-balance-1300rc.jpg", colours: "Black, Grey" },
+  { brand: "New Balance", name: "New Balance 530", price: 310, photo: "new-balance-530.jpg", colours: "White, Black" },
+  { brand: "New Balance", name: "New Balance 1906R Black and Grey", price: 380, photo: "new-balance-1906r-black-and-grey.jpg", colours: "Black, Grey" },
+  { brand: "New Balance", name: "New Balance 480 White and Green", price: 380, photo: "new-balance-480-white-and-green.jpg", colours: "White, Green", boxed: true },
+  { brand: "New Balance", name: "New Balance 480 Black and White", price: 380, photo: "new-balance-480-black-and-white.jpg", colours: "Black, White", boxed: true },
+  { brand: "New Balance", name: "New Balance 9060 Mint & Pink", price: 350, photo: "new-balance-9060-mint-and-pink.jpg", colours: "Grey, Green, Pink" },
+
+  // --- Asics ---
+  { brand: "Asics", name: "Asics Gel Kayano 14 Pink", price: 320, photo: "asics-gel-kayano-14-pink.jpg", colours: "White, Pink, Black" },
+  { brand: "Asics", name: "Asics Gel-1130 White & Yellow", price: 370, photo: "asics-gel-1130-white-and-yellow.jpg", colours: "White, Yellow, Silver" },
+  { brand: "Asics", name: "Asics Gel-1130 White & Teal", price: 370, photo: "asics-gel-1130-white-and-teal.jpg", colours: "White, Teal, Silver" },
+  { brand: "Asics", name: "Asics Gel-1130 White & Blue", price: 370, photo: "asics-gel-1130-white-and-blue.jpg", colours: "White, Blue, Silver" },
+  { brand: "Asics", name: "Asics Gel-1130 White & Silver", price: 370, photo: "asics-gel-1130-white-and-silver.jpg", colours: "White, Silver" },
+  { brand: "Asics", name: "Asics Gel-1130 Black", price: 370, photo: "asics-gel-1130-black.jpg", colours: "Black" },
+
+  // --- Vans ---
+  { brand: "Vans", name: "Vans Maroon with Pins", price: 450, photo: "vans-maroon-with-pins.jpg", colours: "Maroon, Black", boxed: true },
+  { brand: "Vans", name: "Vans Blue Pearl", price: 450, photo: "vans-blue-pearl.jpg", colours: "Blue, Black, White", boxed: true },
+  { brand: "Vans", name: "Vans Black Pearl", price: 450, photo: "vans-black-pearl.jpg", colours: "Black, White", boxed: true },
+  { brand: "Vans", name: "Vans Old Skool", price: 320, photo: "vans-old-skool.jpg", colours: "Black, White" },
+  { brand: "Vans", name: "Vans Old Skool Brainworks", price: 330, photo: "vans-old-skool-brainworks.jpg", colours: "Black, White" },
+  { brand: "Vans", name: "Vans Old Skool Miami Beach", price: 330, photo: "vans-old-skool-miami-beach.jpg", colours: "Black, White, Cream" },
+  { brand: "Vans", name: "Vans Old Skool OG Vault", price: 330, photo: "vans-old-skool-og-vault.jpg", colours: "Black, White" },
+  { brand: "Vans", name: "Vans Old Skool Vernice SNS", price: 350, photo: "vans-old-skool-vernice-sns.jpg", colours: "Black, White, Cream" },
+  { brand: "Vans", name: "Vans Skate Estazzo", price: 310, photo: "vans-skate-estazzo.jpg", colours: "Black, Grey, White" },
+  { brand: "Vans", name: "Vans Old Skool Checkered Sole", price: 300, photo: "vans-old-skool-checkered-sole.jpg", colours: "Black, White" },
+  { brand: "Vans", name: "Vans New School", price: 350, photo: "vans-new-school.jpg", colours: "Black, White" },
+
+  // --- Puma ---
+  { brand: "Puma", name: "Puma Speedcat OG Red", price: 350, photo: "puma-speedcat-og-red.jpg", colours: "Red, White", boxed: true },
+  { brand: "Puma", name: "Puma Suede Extra Large", price: 300, photo: "puma-suede-extra-large.jpg", colours: "Black, White" },
+
+  // --- Reebok ---
+  { brand: "Reebok", name: "Reebok Classic Leopard Zig Dynamica", price: 350, photo: "reebok-classic-leopard-zig-dynamica.jpg", colours: "White, Pink, Black" },
+  { brand: "Reebok", name: "Reebok Zig Kinetica 3", price: 330, photo: "reebok-zig-kinetica-3.jpg", colours: "Grey, Black" },
+
+  // --- Louis Vuitton ---
+  { brand: "Louis Vuitton", name: "LV Trainer White and Black", price: 420, photo: "lv-trainer-white-and-black.jpg", colours: "White, Black", boxed: true },
+  { brand: "Louis Vuitton", name: "LV Trainer All Black", price: 420, photo: "lv-trainer-all-black.jpg", colours: "Black", boxed: true },
+  { brand: "Louis Vuitton", name: "LV Trainer Navy Denim", price: 420, photo: "lv-trainer-navy-denim.jpg", colours: "Blue", boxed: true },
+  { brand: "Louis Vuitton", name: "LV Trainer Light Blue Denim", price: 420, photo: "lv-trainer-light-blue-denim.jpg", colours: "Blue, White", boxed: true },
+  { brand: "Louis Vuitton", name: "Louis Vuitton Skate", price: 320, photo: "louis-vuitton-skate.jpg", colours: "Black, White" }, // Black & White, All Black
+  { brand: "Louis Vuitton", name: "Louis Vuitton Air Force", price: 290, photo: "louis-vuitton-air-force.jpg", colours: "Cream, Brown" },
+  { brand: "Louis Vuitton", name: "Louis Vuitton", price: 300, photo: "louis-vuitton.jpg", colours: "Brown, Cream, Yellow" },
+
+  // --- Prada, Dior & More ---
+  { brand: "Prada, Dior & More", name: "Prada America's Cup Cream White", price: 430, photo: "prada-americas-cup-cream-white.jpg", colours: "Cream, White", boxed: true },
+  { brand: "Prada, Dior & More", name: "Prada America's Cup Navy and Silver", price: 430, photo: "prada-americas-cup-navy-and-silver.jpg", colours: "Blue, Silver, White", boxed: true },
+  { brand: "Prada, Dior & More", name: "Prada America's Cup Red", price: 430, photo: "prada-americas-cup-red.jpg", colours: "Red, White, Silver", boxed: true },
+  { brand: "Prada, Dior & More", name: "Prada America's Cup Black", price: 400, photo: "prada-americas-cup-black.jpg", colours: "Black" },
+  { brand: "Prada, Dior & More", name: "Dior", price: 300, photo: "dior.jpg", colours: "Black, White" },
+  { brand: "Prada, Dior & More", name: "Dior Homme Thunder", price: 350, photo: "dior-homme-thunder.jpg", colours: "Black, White" },
+  { brand: "Prada, Dior & More", name: "Garavani Valentino Suede Shoe", price: 300, photo: "garavani-valentino-suede-shoe.jpg", colours: "Brown" },
+  { brand: "Prada, Dior & More", name: "Chanel Silver", price: 750, photo: "chanel-silver.jpg", colours: "Silver, White, Black" },
+  { brand: "Prada, Dior & More", name: "Lanvin Curbs XL", price: 750, photo: "lanvin-curbs-xl.jpg", colours: "White, Blue, Black" },
+
+  // --- Balenciaga ---
+  { brand: "Balenciaga", name: "Balenciaga Track Black White Script", price: 900, photo: "balenciaga-track-black-white-script.jpg", colours: "Black, White", boxed: true },
+  { brand: "Balenciaga", name: "Balenciaga Track Grey", price: 900, photo: "balenciaga-track-grey.jpg", colours: "Grey, Black", boxed: true },
+  { brand: "Balenciaga", name: "Balenciaga Track Blue and Pink", price: 900, photo: "balenciaga-track-blue-and-pink.jpg", colours: "Blue, Pink, Black", boxed: true },
+  { brand: "Balenciaga", name: "Balenciaga Runner Yellow", price: 950, photo: "balenciaga-runner-yellow.jpg", colours: "Yellow, Silver, Black", boxed: true },
+  { brand: "Balenciaga", name: "Balenciaga Runner Blue, Red and Silver", price: 950, photo: "balenciaga-runner-blue-red-and-silver.jpg", colours: "Blue, Red, Silver", boxed: true },
+  { brand: "Balenciaga", name: "Balenciaga Runner Black Red Graffiti", price: 950, photo: "balenciaga-runner-black-red-graffiti.jpg", colours: "Black, Red", boxed: true },
+  { brand: "Balenciaga", name: "Balenciaga Runner Black and White", price: 950, photo: "balenciaga-runner-black-and-white.jpg", colours: "Black, White", boxed: true },
+  { brand: "Balenciaga", name: "Balenciaga Runner White and Red", price: 950, photo: "balenciaga-runner-white-and-red.jpg", colours: "White, Red", boxed: true },
+
+  // --- Rick Owens & More ---
+  { brand: "Rick Owens & More", name: "Rick Owens High Black Big Lace", price: 950, photo: "rick-owens-high-black-big-lace.jpg", colours: "Black, Cream", boxed: true },
+  { brand: "Rick Owens & More", name: "Rick Owens Geobasket Black and White", price: 950, photo: "rick-owens-geobasket-black-and-white.jpg", colours: "Black, Cream", boxed: true },
+  { brand: "Rick Owens & More", name: "Rick Owens Geobasket Pink", price: 1000, photo: "rick-owens-geobasket-pink.jpg", colours: "Pink, White", boxed: true },
+  { brand: "Rick Owens & More", name: "Maison Margiela Future High White", price: 900, photo: "maison-margiela-future-high-white.jpg", colours: "White", boxed: true },
+  { brand: "Rick Owens & More", name: "Rick Owens", price: 450, photo: "rick-owens.jpg", colours: "Black, Cream" },
+  { brand: "Rick Owens & More", name: "Rick Owens Big Lace", price: 450, photo: "rick-owens-big-lace.jpg", colours: "Black, Cream" },
+  { brand: "Rick Owens & More", name: "Rick Owens Low All Black Big Lace", price: 450, photo: "rick-owens-low-all-black-big-lace.jpg", colours: "Black" },
+  { brand: "Rick Owens & More", name: "Alexander McQueen Black & Gold", price: 350, photo: "alexander-mcqueen-black-and-gold.jpg", colours: "Black, Gold" }, // Two grades available: GHC 350 / 750
+  { brand: "Rick Owens & More", name: "Alexander McQueen Black & Gold (Top Grade)", price: 750, photo: "alexander-mcqueen-black-and-gold.jpg", colours: "Black, Gold" }, // Second grade option from flyer
+
+  // --- Numeris ---
+  { brand: "Numeris", name: "Numeris Lunar Trainer", price: 400, photo: "numeris-lunar-trainer.jpg", colours: "Blue, Black, White, Cream" }, // Black Panther, Black, Black & White, Denim
+  { brand: "Numeris", name: "Numeris Grey", price: 430, photo: "numeris-grey.jpg", colours: "Grey, White" },
+  { brand: "Numeris", name: "Numeris Light Blue", price: 430, photo: "numeris-light-blue.jpg", colours: "Blue, White" },
+  { brand: "Numeris", name: "Numeris Black and White", price: 430, photo: "numeris-black-and-white.jpg", colours: "Black, White" },
+  { brand: "Numeris", name: "Numeris Pink", price: 430, photo: "numeris-pink.jpg", colours: "Pink, White" },
+  { brand: "Numeris", name: "Numeris Navy and Silver", price: 430, photo: "numeris-navy-and-silver.jpg", colours: "Blue, Silver, White" },
+
+  // --- Timberland ---
+  { brand: "Timberland", name: "Timberland Wheat and Black", price: 550, photo: "timberland-wheat-and-black.jpg", colours: "Tan, Black", boxed: true },
+  { brand: "Timberland", name: "LV Timberland Bat", price: 480, photo: "lv-timberland-bat.jpg", colours: "Black" },
+  { brand: "Timberland", name: "Timberland Premium Wheat", price: 450, photo: "timberland-premium-wheat.jpg", colours: "Tan, Brown" }, // Wheat, Big Lace
+  { brand: "Timberland", name: "Timberland Premium Boot", price: 520, photo: "timberland-premium-boot.jpg", colours: "Black, Brown" }, // Black, Coffee
+  { brand: "Timberland", name: "LV Timberland Wheat", price: 450, photo: "lv-timberland-wheat.jpg", colours: "Tan, Brown" },
+  { brand: "Timberland", name: "Supreme Timberland Wheat", price: 480, photo: "supreme-timberland-wheat.jpg", colours: "Tan, Black" },
+  { brand: "Timberland", name: "Timberland Premium Blue", price: 420, photo: "timberland-premium-blue.jpg", colours: "Blue, White" },
+  { brand: "Timberland", name: "Timberland Desert Suede", price: 400, photo: "timberland-desert-suede.jpg", colours: "Black" },
+  { brand: "Timberland", name: "Timberland Mountain Stride", price: 450, photo: "timberland-mountain-stride.jpg", colours: "Black, Grey" },
+  { brand: "Timberland", name: "Timberland Wheat and Green", price: 550, photo: "timberland-wheat-and-green.jpg", colours: "Tan, Green", boxed: true },
+  { brand: "Timberland", name: "Timberland Wheat Cartoon Faces", price: 550, photo: "timberland-wheat-cartoon-faces.jpg", colours: "Tan, Yellow", boxed: true },
+  { brand: "Timberland", name: "Timberland Bape Wheat Camo Lace", price: 550, photo: "timberland-bape-wheat-camo-lace.jpg", colours: "Tan, Green", boxed: true },
+  { brand: "Timberland", name: "Timberland LV Monogram Wheat", price: 550, photo: "timberland-lv-monogram-wheat.jpg", colours: "Tan, Brown", boxed: true },
+
+  // --- Shoes ---
+  { brand: "Shoes", name: "Prada Milano Loafer", price: 400, photo: "prada-milano-loafer.jpg", colours: "Black" },
+  { brand: "Shoes", name: "Hugo Boss Polishable Shoe", price: 350, photo: "hugo-boss-polishable-shoe.jpg", colours: "Black, Brown" }, // Black, Coffee
+  { brand: "Shoes", name: "John Foster Brogue", price: 350, photo: "john-foster-brogue.jpg", colours: "Black, Brown" }, // Black, Brown, Coffee
+  { brand: "Shoes", name: "John Foster Suede", price: 300, photo: "john-foster-suede.jpg", colours: "Black, Brown" }, // Black, Coffee
+  { brand: "Shoes", name: "Salvatore Suede", price: 300, photo: "salvatore-suede.jpg", colours: "Black, Brown, Tan" }, // Black, Coffee, Tan
+  { brand: "Shoes", name: "Summer Charms Suede", price: 300, photo: "summer-charms-suede.jpg", colours: "Black, Brown, Tan" }, // Black, Brown, Coffee
+  { brand: "Shoes", name: "Timberland Suede Shoe", price: 300, photo: "timberland-suede-shoe.jpg", colours: "Black, Brown" }, // Black, Brown, Coffee
+  { brand: "Shoes", name: "Zara Polishable Shoe", price: 350, photo: "zara-polishable-shoe.jpg", colours: "Black, Brown" }, // Black, Coffee
+  { brand: "Shoes", name: "Doctor Martens 8053 Quad Oxford", price: 420, photo: "doctor-martens-8053-quad-oxford.jpg", colours: "Black" },
+  { brand: "Shoes", name: "Doctor Martens Derby Shoe", price: 350, photo: "doctor-martens-derby-shoe.jpg", colours: "Black, Brown" },
+  { brand: "Shoes", name: "John Foster Double Monk", price: 350, photo: "john-foster-double-monk.jpg", colours: "Black" },
+  { brand: "Shoes", name: "John Foster Shoe Coffee", price: 300, photo: "john-foster-shoe-coffee.jpg", colours: "Brown" },
+  { brand: "Shoes", name: "Timberland Shoe", price: 250, photo: "timberland-shoe.jpg", colours: "Brown" },
+  { brand: "Shoes", name: "Wallabees Leather Polishable Shoe", price: 260, photo: "wallabees-leather-polishable-shoe.jpg", colours: "Black" },
+  { brand: "Shoes", name: "Doctor Martens 1460 Penton Loafer", price: 350, photo: "doctor-martens-1460-penton-loafer.jpg", colours: "Green, Black" },
+  { brand: "Shoes", name: "Hugo Boss Loafer", price: 300, photo: "hugo-boss-loafer.jpg", colours: "Brown, White" },
+  { brand: "Shoes", name: "Timberland Suede Loafer", price: 420, photo: "timberland-suede-loafer.jpg", colours: "Black" },
+
+  // --- Sandals ---
+  { brand: "Sandals", name: "Prada Milano Slippers", price: 250, photo: "prada-milano-slippers.jpg", colours: "Black" },
+  { brand: "Sandals", name: "Men's Classic Timberland Wear", price: 230, photo: "mens-classic-timberland-wear.jpg", colours: "Black" },
+  { brand: "Sandals", name: "Adidas Adimule", price: 350, photo: "adidas-adimule.jpg", colours: "Black, Cream" },
+  { brand: "Sandals", name: "Christian Louboutin Cross Sandals", price: 250, photo: "christian-louboutin-cross-sandals.jpg", colours: "Black" },
+  { brand: "Sandals", name: "Kenzo Paris Sandals", price: 270, photo: "kenzo-paris-sandals.jpg", colours: "Black" },
+  { brand: "Sandals", name: "Pedro Cross Sandals", price: 250, photo: "pedro-cross-sandals.jpg", colours: "Black" },
+  { brand: "Sandals", name: "Timberland Double Strap Slippers", price: 250, photo: "timberland-double-strap-slippers.jpg", colours: "Black" },
+  { brand: "Sandals", name: "Timberland Slippers", price: 230, photo: "timberland-slippers.jpg", colours: "Black" },
+  { brand: "Sandals", name: "Valentino Garavani Cross Sandals", price: 250, photo: "valentino-garavani-cross-sandals.jpg", colours: "Black" },
+  { brand: "Sandals", name: "Valentino Garavani Slippers", price: 250, photo: "valentino-garavani-slippers.jpg", colours: "Black" },
 ];
