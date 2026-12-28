@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- HTML is the STRUCTURE of the page: what is on it, not how it looks. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Without this line, phones would show a tiny zoomed-out page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thrift | Sneakers &amp; Clothing | KNUST, Kumasi</title>
+  <meta name="description" content="Sneakers and clothing in Kumasi. Order on WhatsApp. Delivery and pickup available.">
+  <link rel="icon" href="images/hero.svg">
+
+  <!-- Two fonts: Anybody (wide and heavy, for headings) and Figtree (for reading). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@125,800&family=Figtree:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="thrift.css">
+</head>
+<body>
+  <!-- The same top bar and bag as the other pages. -->
+  <script src="parts.js"></script>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="hero-text">
+        <h1>One of each. New every week.</h1>
+        <p>Thrifted clothes, picked by hand. KNUST, Kumasi. Delivery or pickup.</p>
+        <div id="drop" role="timer" hidden>
+          <p id="drop-label"></p>
+          <div class="clock">
+            <p><b id="days"></b> days</p>
+            <p><b id="hours"></b> hours</p>
+            <p><b id="minutes"></b> min</p>
+            <p><b id="seconds"></b> sec</p>
+          </div>
+        </div>
+      </div>
+      <div class="rail" aria-hidden="true">
+        <img src="images/thrift/top-stripe.svg" alt="">
+        <img src="images/thrift/hoodie-moss.svg" alt="">
+        <img src="images/thrift/hoodie-coral.svg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <h2>In stock now</h2>
+    <p class="note">There is only one of each piece, so message me early.</p>
+    <div id="filters"></div>
+    <div class="result"><p id="count" role="status"></p></div>
+    <!-- thrift.js builds the pieces from thrift-items.js -->
+    <div class="grid" id="pieces"></div>
+  </main>
+
+  <section id="sold">
+    <h2 id="sold-title">Looking for something?</h2>
+    <p>Tell me the piece, your size and your budget. I'll message you if I find it.</p>
+    <div class="belt" hidden><div class="belt-row" id="sold-row"></div></div>
+    <a class="order" id="ask" target="_blank" rel="noopener">Tell me what you want</a>
+  </section>
+
+  <section id="how-to-order">
+    <h2>How thrift works</h2>
+    <ol>
+      <li><h3>Ask for the piece</h3><p>Tap “Order on WhatsApp” under it. The first person to pay gets it.</p></li>
+      <li><h3>Check the fit</h3><p>Thrift sizes vary, so compare the measurements with something you own.</p></li>
+      <li><h3>Make your payment</h3><p>Pay once I have confirmed the piece is still here.</p></li>
+      <li><h3>Send your delivery details</h3><p>Your name, phone number and where to deliver, or say you'll pick up.</p></li>
+    </ol>
+    <footer>
+      <a id="shop-whatsapp">Message me on WhatsApp</a>
+      <p>Snap @edithnot_edit, @heyedithhhh</p>
+    </footer>
+  </section>
+
+  <!-- A mould for one piece, using the same card style as the shop. -->
+  <template id="piece">
+    <article class="card">
+      <div class="media"><img alt="" width="600" height="600"></div>
+      <div class="card-top"><h3></h3><p class="price"></p></div>
+      <p class="details"></p>
+      <a class="order" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </article>
+  </template>
+
+  <script src="products.js"></script>
+  <script src="bag.js"></script>
+  <script src="thrift-items.js"></script>
+  <script src="thrift.js"></script>
+</body>
+</html>

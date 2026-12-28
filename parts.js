@@ -19,7 +19,7 @@ document.body.insertAdjacentHTML("afterbegin", `
     </div>
     <nav aria-label="Main">
       <a href="shop.html">Whole shop</a>
-      <a href="shop.html?type=Thrift">Thrift</a>
+      <a href="thrift.html">Thrift</a>
       <a href="index.html#how-to-order">How to order</a>
     </nav>
   </header>
