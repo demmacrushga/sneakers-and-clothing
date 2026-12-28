@@ -59,11 +59,37 @@ nav {
 h1 { font-size: clamp(2.2rem, 5vw, 4.6rem); text-wrap: balance; }
 .hero-text { padding-bottom: 56px; }
 .hero-text p { max-width: 34ch; margin-top: 20px; font-size: 1.15rem; }
+#drop { margin-top: 28px; }
+#drop-label { font-size: 1rem; font-weight: 700; }
+.hero-text .clock { display: flex; gap: 8px; margin-top: 10px; }
+.hero-text .clock p {
+  width: 76px;
+  margin: 0;
+  padding: 12px 4px 8px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.9rem;
+  text-align: center;
+}
+.clock b {
+  display: block;
+  color: var(--sun);
+  font: 800 1.6rem/1.1 "Anybody", "Arial Black", sans-serif;
+}
 .hero img {
   width: 100%;
   height: auto;
   margin-bottom: -44px;          /* the shoe steps out of the yellow */
   rotate: -7deg;
+  animation: step 2.8s ease-in-out infinite;
+  transform-origin: 92% 95%;     /* it turns around the toe, like a real step */
+}
+/* @keyframes describes a movement: where things are at each % of the time. */
+@keyframes step {
+  0%, 55%, 100% { transform: none; }
+  20% { transform: rotate(9deg); }
+  38% { transform: translateY(-18px) rotate(-3deg); }
 }
 
 /* ---------- Search and brand buttons ---------- */
@@ -113,13 +139,36 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
   margin-top: 18px;
 }
 .card { display: flex; flex-direction: column; }
-.card img {
+.media {
+  position: relative;            /* lets the NEW tag sit on top of the picture */
+  overflow: hidden;              /* hides the parts that zoom past the edge */
+  border-radius: 20px;
+}
+.card img,
+.card video {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1;               /* always square */
   object-fit: cover;             /* crop to fill the square, never stretch */
-  border-radius: 20px;
 }
+/* Real photos get a slow camera move. (The drawings already move by themselves.) */
+.drift { animation: drift 9s ease-in-out infinite alternate; }
+@keyframes drift {
+  from { transform: scale(1.02); }
+  to   { transform: scale(1.14) translate(-2%, 2%); }
+}
+.new {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--sun);
+  font-weight: 700;
+}
+.note { margin-top: 8px; color: var(--muted); }
 .card-top {
   display: flex;
   justify-content: space-between;
@@ -139,6 +188,34 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
   text-decoration: none;
 }
 .order:hover { background: var(--blue); }
+
+/* ---------- Gone already ---------- */
+#sold { padding: 56px var(--edge) 60px; background: var(--ink); color: var(--paper); }
+#sold h2 { color: var(--sun); }
+#sold > p { max-width: 52ch; margin-top: 12px; }
+.belt { margin: 28px calc(-1 * var(--edge)); overflow: hidden; }
+.belt-row { display: flex; width: max-content; animation: belt 40s linear infinite; }
+.belt:hover .belt-row { animation-play-state: paused; }
+/* The row holds the same pictures twice, so sliding by half looks endless. */
+@keyframes belt { to { transform: translateX(-50%); } }
+.gone { position: relative; width: 190px; margin: 0 16px 0 0; }
+.gone img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14px; filter: grayscale(1); opacity: .7; }
+.gone figcaption { margin-top: 8px; }
+.gone span {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  translate: -50% 0;
+  rotate: -12deg;
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: var(--sun);
+  color: var(--ink);
+  font: 800 1.3rem "Anybody", "Arial Black", sans-serif;
+}
+#sold .order { display: inline-block; padding: 13px 24px; background: var(--sun); color: var(--ink); }
+#sold .order:hover { background: var(--paper); }
+#sold :focus-visible { outline-color: var(--paper); }
 
 /* ---------- How to order ---------- */
 #how-to-order {
@@ -181,10 +258,12 @@ footer {
   main { padding-top: 88px; }
   .search { max-width: none; }
   .grid { grid-template-columns: 1fr 1fr; gap: 28px 14px; }
-  .card img { border-radius: 14px; }
+  .media { border-radius: 14px; }
   .card-top { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .hero img, .drift, .belt-row { animation: none; }
+  .belt { overflow-x: auto; }
 }

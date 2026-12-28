@@ -26,7 +26,17 @@
     <div class="hero-body">
       <div class="hero-text">
         <h1>Pick a pair. Text me. Wear it.</h1>
-        <p>Sneakers and clothing at KNUST, Kumasi. Delivery or pickup, your choice.</p>
+        <p>Sneakers, plus thrifted clothes that change every week. KNUST, Kumasi. Delivery or pickup.</p>
+        <!-- script.js counts down to SHOP.dropDay and SHOP.dropTime -->
+        <div id="drop" role="timer" hidden>
+          <p id="drop-label"></p>
+          <div class="clock">
+            <p><b id="days"></b> days</p>
+            <p><b id="hours"></b> hours</p>
+            <p><b id="minutes"></b> min</p>
+            <p><b id="seconds"></b> sec</p>
+          </div>
+        </div>
       </div>
       <img src="images/hero.svg" alt="Pink and blue running sneaker" width="560" height="300">
     </div>
@@ -36,7 +46,7 @@
     <div class="filters">
       <label class="search">
         <span>Search</span>
-        <input id="search" type="search" placeholder="Try “green” or “runner”" autocomplete="off">
+        <input id="search" type="search" placeholder="Try “hoodie” or “size L”" autocomplete="off">
       </label>
       <!-- script.js adds one button per brand -->
       <div id="brands" role="group" aria-label="Filter by brand"></div>
@@ -47,6 +57,14 @@
     <!-- Empty on purpose: script.js builds the items and puts them here. -->
     <div id="catalogue"></div>
   </main>
+
+  <!-- Items marked sold: true in products.js end up here. Hidden if there are none. -->
+  <section id="sold" hidden>
+    <h2>Gone already</h2>
+    <p>These thrift pieces have sold. Tell me what you're after and I'll look out for it.</p>
+    <div class="belt"><div class="belt-row" id="sold-row"></div></div>
+    <a class="order" id="ask" target="_blank" rel="noopener">Tell me what you want</a>
+  </section>
 
   <section id="how-to-order">
     <h2>How to order</h2>
@@ -78,7 +96,7 @@
        script.js copies it once for every item in products.js. -->
   <template id="card-template">
     <article class="card">
-      <img alt="" width="600" height="600">
+      <div class="media"><img alt="" width="600" height="600"></div>
       <div class="card-top">
         <h3></h3>
         <p class="price"></p>
