@@ -1,11 +1,10 @@
 // JavaScript is the BEHAVIOUR of the page.
 // SHOP and PRODUCTS come from products.js, which loaded just before this file.
 
-// 1. Find the parts of the page we need to work with.
+// The same file runs on both pages: index.html (home) and shop.html (whole shop).
+
+// 1. Things both pages need.
 const searchBox = document.getElementById("search");
-const brandRow = document.getElementById("brands");
-const catalogue = document.getElementById("catalogue");
-const countLine = document.getElementById("count");
 const cardTemplate = document.getElementById("card-template");
 
 document.getElementById("shop-name").textContent = SHOP.name;
@@ -15,38 +14,17 @@ document.getElementById("shop-whatsapp").href = `https://wa.me/${SHOP.whatsapp}`
 const forSale = PRODUCTS.filter((item) => !item.sold);
 const sold = PRODUCTS.filter((item) => item.sold);
 
-// 2. Make the list of brands from the items themselves.
+// 2. The list of brands, made from the items themselves.
 //    A Set throws away duplicates, so each brand appears once.
 const brands = [...new Set(forSale.map((item) => item.brand))];
 
-// Which brand is picked right now. "let" is a box whose value can change.
-let pickedBrand = "All";
-
-// 3. Make one button per brand, plus "All" at the front.
-//    A new brand in products.js gets a button with no extra work.
-for (const brand of ["All", ...brands]) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.textContent = brand;
-  button.addEventListener("click", () => {
-    pickedBrand = brand;
-    show();
-  });
-  brandRow.append(button);
-}
-
-// 4. Build the WhatsApp link for one item.
-//    encodeURIComponent makes spaces and symbols safe inside a web address.
+// 3. Build the WhatsApp link for one item.
 function whatsappLink(item) {
   // A thrift piece has one size, so ask if it is still there instead of asking a size.
   const message = item.size
     ? `Hi! Is this still available? ${item.name}, size ${item.size} (${SHOP.currency} ${item.price})`
     : `Hi! I'd like to order: ${item.name} (${SHOP.currency} ${item.price}). My size is: `;
   return chatLink(message);
-}
-
-function chatLink(message) {
-  return `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
 // Was this item added in the last 7 days? Dates are counted in milliseconds.
@@ -65,7 +43,7 @@ const watcher = new IntersectionObserver((entries) => {
   }
 });
 
-// 5. Copy the mould from index.html and fill it in for one item.
+// 4. Copy the mould from parts.js and fill it in for one item.
 function makeCard(item) {
   const card = cardTemplate.content.cloneNode(true);
 
@@ -100,16 +78,41 @@ function makeCard(item) {
   const details = [item.size && `Size ${item.size}`, item.colours, item.boxed && "with box"].filter(Boolean);
   card.querySelector(".details").textContent = details.join(", ");
 
-  const button = card.querySelector(".order");
-  button.href = whatsappLink(item);
-  button.setAttribute("aria-label", `Order on WhatsApp: ${item.name}`);
+  setUpAddButton(card.querySelector(".add"), item); // from bag.js
+
+  const link = card.querySelector(".ask");
+  link.href = whatsappLink(item);
+  link.setAttribute("aria-label", `Order on WhatsApp: ${item.name}`);
 
   return card;
 }
 
-// 6. Does this item match what the visitor typed and picked?
+// 5. HOME PAGE: show six items, taking one from each brand in turn.
+function showPreview(box) {
+  const picks = [];
+  for (let turn = 0; picks.length < 6 && turn < forSale.length; turn++) {
+    for (const brand of brands) {
+      const item = forSale.filter((one) => one.brand === brand)[turn];
+      if (item && picks.length < 6) picks.push(item);
+    }
+  }
+  box.append(...picks.map(makeCard));
+  markButtons();
+}
+
+// 6. WHOLE SHOP: the filters. Each one says how to read its values from an item.
+const FILTERS = [
+  { title: "Type", read: (item) => [item.brand] },
+  { title: "Colour", read: (item) => (item.colours || "").split(",").map((c) => c.trim()).filter(Boolean) },
+  { title: "Size", read: (item) => (item.size ? [item.size] : []) },
+];
+// What is picked in each row, for example { Type: "Thrift", Size: "L" }.
+let picked = {};
+
 function matches(item) {
-  if (pickedBrand !== "All" && item.brand !== pickedBrand) return false;
+  for (const { title, read } of FILTERS) {
+    if (picked[title] && !read(item).includes(picked[title])) return false;
+  }
 
   // Lower case on both sides, so "RUNNER" finds "Runner".
   const text = `${item.brand} ${item.name} ${item.colours || ""} ${item.size ? "size " + item.size : ""}`.toLowerCase();
@@ -128,16 +131,63 @@ function matches(item) {
   return words.every((word) => text.includes(word));
 }
 
-// 7. Draw the page: keep the matching items, then group them by brand.
+const LETTER_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "XXXL"];
+function sizeRank(size) {
+  const place = LETTER_SIZES.indexOf(size.toUpperCase());
+  return place === -1 ? LETTER_SIZES.length : place; // -1 means "not in the list"
+}
+
+function makeFilters(box) {
+  for (const { title, read } of FILTERS) {
+    // Count how many items have each value: { White: 4, Green: 3 }
+    const counts = {};
+    for (const value of forSale.flatMap(read)) counts[value] = (counts[value] || 0) + 1;
+    if (Object.keys(counts).length === 0) continue;
+
+    const row = document.createElement("div");
+    row.className = "filter";
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", title);
+    const name = document.createElement("h2");
+    name.textContent = title;
+    const buttons = document.createElement("div");
+
+    const entries = Object.entries(counts);
+    // Letters first, small to big. Number sizes come after, already in order.
+    if (title === "Size") entries.sort(([a], [b]) => sizeRank(a) - sizeRank(b));
+
+    for (const [value, count] of entries) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.title = title;
+      button.dataset.value = value;
+      const number = document.createElement("span");
+      number.textContent = count;
+      button.append(value + " ", number);
+      button.addEventListener("click", () => {
+        // Tapping the picked one again lets go of it.
+        picked[title] = picked[title] === value ? undefined : value;
+        show();
+      });
+      buttons.append(button);
+    }
+    row.append(name, buttons);
+    box.append(row);
+  }
+}
+
+// 7. Draw the shop: keep the matching items, then group them by brand.
 function show() {
-  // Mark the picked button. style.css colours the pressed one dark.
-  for (const button of brandRow.children) {
-    button.setAttribute("aria-pressed", button.textContent === pickedBrand);
+  // Mark the picked buttons. style.css colours the pressed ones dark.
+  for (const button of document.querySelectorAll(".filter button")) {
+    button.setAttribute("aria-pressed", picked[button.dataset.title] === button.dataset.value);
   }
 
+  const catalogue = document.getElementById("catalogue");
   const found = forSale.filter(matches);
-  watcher.disconnect(); // forget clips from the last drawing
-  catalogue.replaceChildren(); // clear what was there before
+  watcher.disconnect(); // forget clips and buttons from the last drawing
+  addButtons.clear();
+  catalogue.replaceChildren();
 
   for (const brand of brands) {
     const items = found.filter((item) => item.brand === brand);
@@ -145,15 +195,13 @@ function show() {
 
     const group = document.createElement("section");
     group.className = "brand-group";
-
     const heading = document.createElement("h2");
     heading.textContent = brand;
-
     const grid = document.createElement("div");
     grid.className = "grid";
     grid.append(...items.map(makeCard));
-
     group.append(heading, grid);
+
     if (brand === "Thrift") {
       const note = document.createElement("p");
       note.className = "note";
@@ -162,19 +210,46 @@ function show() {
     }
     catalogue.append(group);
   }
+  markButtons();
 
-  countLine.textContent =
+  document.getElementById("count").textContent =
     found.length === 0
-      ? "Nothing matches. Try another word, or choose All."
+      ? "Nothing matches. Try another word or clear the filters."
       : `${found.length} ${found.length === 1 ? "item" : "items"}`;
+  const filtering = searchBox.value.trim() || Object.values(picked).some(Boolean);
+  document.getElementById("clear").hidden = !filtering;
 }
 
-// 8. Redraw whenever the visitor types, and once at the start.
-searchBox.addEventListener("input", show);
-show();
+// 8. Which page is this? Only the home page has "preview".
+const preview = document.getElementById("preview");
+if (preview) {
+  showPreview(preview);
+} else {
+  makeFilters(document.getElementById("filters"));
 
-// 9. The moving row of sold pieces.
-if (sold.length > 0) {
+  // Read the address: shop.html?q=hoodie or shop.html?type=Thrift
+  const address = new URLSearchParams(location.search);
+  searchBox.value = address.get("q") || "";
+  if (brands.includes(address.get("type"))) picked.Type = address.get("type");
+
+  // Here the results change as you type, so the form does not need to reload.
+  searchBox.addEventListener("input", show);
+  document.getElementById("search-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    searchBox.blur(); // hides the phone keyboard
+    document.getElementById("count").scrollIntoView({ block: "center" });
+  });
+  document.getElementById("clear").addEventListener("click", () => {
+    searchBox.value = "";
+    picked = {};
+    show();
+    searchBox.focus();
+  });
+  show();
+}
+
+// 9. HOME PAGE: the moving row of sold pieces.
+if (preview && sold.length > 0) {
   document.getElementById("sold").hidden = false;
   document.getElementById("ask").href = chatLink("Hi! I'm looking for a thrift piece: ");
 
@@ -201,7 +276,7 @@ if (sold.length > 0) {
   });
 }
 
-// 10. The countdown to the next thrift drop.
+// 10. HOME PAGE: the countdown to the next thrift drop.
 const WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 function nextDrop(now) {
@@ -228,7 +303,7 @@ function tick() {
   }
 }
 
-if (WEEK.includes(SHOP.dropDay)) {
+if (preview && WEEK.includes(SHOP.dropDay)) {
   const time = nextDrop(new Date()).toLocaleTimeString("en-US", {
     hour: "numeric", minute: "2-digit", timeZone: "UTC",
   });

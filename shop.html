@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- HTML is the STRUCTURE of the page: what is on it, not how it looks. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Without this line, phones would show a tiny zoomed-out page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whole shop | Sneakers &amp; Clothing | KNUST, Kumasi</title>
+  <meta name="description" content="Sneakers and clothing in Kumasi. Order on WhatsApp. Delivery and pickup available.">
+  <link rel="icon" href="images/hero.svg">
+
+  <!-- Two fonts: Anybody (wide and heavy, for headings) and Figtree (for reading). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@125,800&family=Figtree:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Adds the top bar, the bag and the item mould. Both pages use it. -->
+  <script src="parts.js"></script>
+
+  <main class="shop">
+    <h1>The whole shop</h1>
+    <!-- script.js builds the filter buttons and counts from products.js. -->
+    <div id="filters"></div>
+    <div class="result">
+      <p id="count" role="status"></p>
+      <button id="clear" type="button" hidden>Clear filters</button>
+    </div>
+    <div id="catalogue"></div>
+  </main>
+
+  <footer class="shop-foot">
+    <a id="shop-whatsapp">Message me on WhatsApp</a>
+    <p>Snap @edithnot_edit, @heyedithhhh</p>
+  </footer>
+
+  <!-- Order matters: the data must load before the code that uses it. -->
+  <script src="products.js"></script>
+  <script src="bag.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -16,13 +16,10 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Adds the top bar, the bag and the item mould. Both pages use it. -->
+  <script src="parts.js"></script>
 
-  <header class="hero">
-    <nav>
-      <!-- script.js fills this in from SHOP.name in products.js -->
-      <a class="shop-name" id="shop-name" href="#">Sneakers &amp; Clothing</a>
-      <a href="#how-to-order">How to order</a>
-    </nav>
+  <section class="hero">
     <div class="hero-body">
       <div class="hero-text">
         <h1>Pick a pair. Text me. Wear it.</h1>
@@ -40,22 +37,16 @@
       </div>
       <img src="images/hero.svg" alt="Pink and blue running sneaker" width="560" height="300">
     </div>
-  </header>
+  </section>
 
   <main>
-    <div class="filters">
-      <label class="search">
-        <span>Search</span>
-        <input id="search" type="search" placeholder="Try “hoodie” or “size L”" autocomplete="off">
-      </label>
-      <!-- script.js adds one button per brand -->
-      <div id="brands" role="group" aria-label="Filter by brand"></div>
+    <div class="row-head">
+      <h2>In stock now</h2>
+      <a href="shop.html">The whole shop</a>
     </div>
-
-    <p id="count" role="status"></p>
-
-    <!-- Empty on purpose: script.js builds the items and puts them here. -->
-    <div id="catalogue"></div>
+    <!-- script.js puts a few items from each type here. -->
+    <div class="grid" id="preview"></div>
+    <a class="order whole-shop" href="shop.html">See the whole shop</a>
   </main>
 
   <!-- Items marked sold: true in products.js end up here. Hidden if there are none. -->
@@ -70,12 +61,12 @@
     <h2>How to order</h2>
     <ol>
       <li>
-        <h3>Send the item you like</h3>
-        <p>Tap “Order on WhatsApp” under it and add the size you want.</p>
+        <h3>Fill your bag</h3>
+        <p>Add what you like, then tap “Order on WhatsApp”. Your list is written for you.</p>
       </li>
       <li>
         <h3>I confirm it's in stock</h3>
-        <p>I check availability and reply to you straight away.</p>
+        <p>I check your items and reply to you straight away.</p>
       </li>
       <li>
         <h3>Make your payment</h3>
@@ -92,22 +83,9 @@
     </footer>
   </section>
 
-  <!-- A mould for one item. The browser does not show a <template>;
-       script.js copies it once for every item in products.js. -->
-  <template id="card-template">
-    <article class="card">
-      <div class="media"><img alt="" width="600" height="600"></div>
-      <div class="card-top">
-        <h3></h3>
-        <p class="price"></p>
-      </div>
-      <p class="details"></p>
-      <a class="order" target="_blank" rel="noopener">Order on WhatsApp</a>
-    </article>
-  </template>
-
   <!-- Order matters: the data must load before the code that uses it. -->
   <script src="products.js"></script>
+  <script src="bag.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

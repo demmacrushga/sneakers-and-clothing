@@ -34,27 +34,123 @@ h3 { font-size: 1.05rem; line-height: 1.3; }
 a { color: inherit; text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-/* ---------- Yellow opening ---------- */
-.hero {
-  padding: 22px var(--edge) 0;
+/* ---------- Top bar: name, search, bag ---------- */
+.top {
+  position: sticky;              /* stays at the top while you scroll */
+  top: 0;
+  z-index: 2;                    /* stays in front of the pictures */
+  padding: 18px var(--edge) 12px;
   background: var(--sun);
 }
-nav {
-  display: flex;                 /* side by side */
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px 24px;
-  font-weight: 600;
+.top-row { display: flex; align-items: center; gap: 14px 32px; }
+.shop-name { font-size: 1.1rem; text-decoration: none; }
+.top svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.shop-name { text-decoration: none; }
+.search {
+  display: flex;
+  flex: 1;                       /* takes all the space that is left */
+  align-items: center;
+  gap: 10px;
+  padding: 5px 5px 5px 18px;
+  border-radius: 999px;          /* a huge radius makes a pill */
+  background: var(--paper);
+}
+.search:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  outline: 0;                    /* the whole pill shows the outline instead */
+  background: none;
+  color: var(--ink);
+  font: 1rem "Figtree", sans-serif;   /* under 16px, iPhones zoom in when you tap */
+}
+.search input::placeholder { color: var(--muted); }
+button { font: 700 1rem "Figtree", sans-serif; color: inherit; cursor: pointer; }
+.search button {
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.search button:hover { background: var(--blue); }
+.bag-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: none;
+}
+.bag-button:hover { background: var(--paper); }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 10px; }
+.top nav a { padding: 6px 0; font-weight: 600; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+
+/* ---------- The bag, sliding in from the right ---------- */
+#bag {
+  width: min(440px, 100%);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 24px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+#bag::backdrop { background: rgb(23 20 43 / 0.6); }
+#bag[open] { animation: slide-in 0.25s ease-out; }
+@keyframes slide-in { from { transform: translateX(60px); opacity: 0; } }
+.bag-head { display: flex; justify-content: space-between; align-items: center; }
+.bag-head button, #bag li button, #clear {
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#bag-list { margin: 16px 0; padding: 0; list-style: none; }
+#bag-list li { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+#bag-list div { flex: 1; }
+#bag-list img { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; }
+#bag-list input {
+  width: 72px;
+  height: 40px;
+  padding: 0 10px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font: 1rem "Figtree", sans-serif;
+}
+.total { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 1.25rem; }
+#bag-foot { padding-top: 16px; border-top: 2px solid var(--ink); }
+#bag-foot .order { display: block; margin-bottom: 12px; }
+
+/* ---------- Yellow opening ---------- */
+.hero {
+  padding: 0 var(--edge);
+  background: var(--sun);
+}
 
 .hero-body {
   display: grid;
   grid-template-columns: 1fr 1.05fr;
   align-items: center;
   gap: 24px;
-  padding-top: 40px;
+  padding-top: 24px;
 }
 h1 { font-size: clamp(2.2rem, 5vw, 4.6rem); text-wrap: balance; }
 .hero-text { padding-bottom: 56px; }
@@ -80,6 +176,7 @@ h1 { font-size: clamp(2.2rem, 5vw, 4.6rem); text-wrap: balance; }
 .hero img {
   width: 100%;
   height: auto;
+  align-self: end;
   margin-bottom: -44px;          /* the shoe steps out of the yellow */
   rotate: -7deg;
   animation: step 2.8s ease-in-out infinite;
@@ -92,41 +189,33 @@ h1 { font-size: clamp(2.2rem, 5vw, 4.6rem); text-wrap: balance; }
   38% { transform: translateY(-18px) rotate(-3deg); }
 }
 
-/* ---------- Search and brand buttons ---------- */
-main { padding: 72px var(--edge) 80px; }
-.filters { display: flex; flex-wrap: wrap; align-items: end; gap: 18px 28px; }
-.search { flex: 1 1 280px; max-width: 440px; font-weight: 600; }
-.search input {
-  display: block;
-  width: 100%;
-  height: 50px;
-  margin-top: 6px;
+/* ---------- Home page: a few items ---------- */
+main { padding: 84px var(--edge) 80px; }
+.row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; }
+.row-head a { font-weight: 700; }
+.whole-shop { display: block; max-width: 340px; margin: 48px auto 0; }
+
+/* ---------- Whole shop: filter buttons ---------- */
+main.shop { padding-top: 48px; }
+.shop h1 { font-size: clamp(2rem, 4.5vw, 3.6rem); }
+#filters { display: grid; gap: 14px; margin-top: 32px; }
+.filter { display: grid; grid-template-columns: 90px 1fr; align-items: center; }
+.filter h2 { font: 700 1rem "Figtree", sans-serif; }
+.filter div { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter button {
+  height: 44px;
   padding: 0 16px;
   border: 2px solid var(--ink);
-  border-radius: 12px;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-  font-weight: 400;
-  font-size: 1rem;               /* under 16px, iPhones zoom in when you tap */
-}
-.search input::placeholder { color: var(--muted); }
-
-#brands { display: flex; flex-wrap: wrap; gap: 8px; }
-#brands button {
-  height: 50px;
-  padding: 0 18px;
-  border: 2px solid var(--ink);
-  border-radius: 12px;
+  border-radius: 999px;
   background: none;
-  color: var(--ink);
-  font: 600 1rem "Figtree", sans-serif;
-  cursor: pointer;
+  white-space: nowrap;
 }
-#brands button:hover { background: #ffedb8; }
-#brands button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-
-#count { margin-top: 16px; color: var(--muted); }
+.filter button:hover { background: #ffedb8; }
+.filter button span { margin-left: 4px; color: var(--muted); font-weight: 400; }
+.filter button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.filter button[aria-pressed="true"] span { color: inherit; }
+.result { display: flex; align-items: center; gap: 20px; min-height: 44px; margin-top: 20px; color: var(--muted); }
+.result button { color: var(--ink); }
 
 /* ---------- Items ---------- */
 .brand-group { padding-top: 40px; }
@@ -177,9 +266,9 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
 }
 .price { font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
 .details { margin-bottom: 14px; color: var(--muted); }
-.order {
-  margin-top: auto;              /* pushes buttons down so they line up */
+.order, .add {
   padding: 13px 10px;
+  border: 2px solid var(--ink);
   border-radius: 12px;
   background: var(--ink);
   color: var(--paper);
@@ -187,7 +276,10 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
   text-align: center;
   text-decoration: none;
 }
-.order:hover { background: var(--blue); }
+.add { margin-top: auto; }       /* pushes buttons down so they line up */
+.add.added { background: var(--sun); color: var(--ink); }
+.ask { padding: 10px 0; font-weight: 600; text-align: center; }
+.order:hover, .add:hover { background: var(--blue); }
 
 /* ---------- Gone already ---------- */
 #sold { padding: 56px var(--edge) 60px; background: var(--ink); color: var(--paper); }
@@ -213,12 +305,13 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
   color: var(--ink);
   font: 800 1.3rem "Anybody", "Arial Black", sans-serif;
 }
-#sold .order { display: inline-block; padding: 13px 24px; background: var(--sun); color: var(--ink); }
+#sold .order { display: inline-block; border: 0; padding: 13px 24px; background: var(--sun); color: var(--ink); }
 #sold .order:hover { background: var(--paper); }
 #sold :focus-visible { outline-color: var(--paper); }
 
 /* ---------- How to order ---------- */
 #how-to-order {
+  scroll-margin-top: 110px;      /* keeps the heading clear of the top bar */
   padding: 64px var(--edge) 28px;
   background: var(--blue);
   color: var(--paper);
@@ -251,12 +344,22 @@ footer {
   font-weight: 600;
 }
 
+.shop-foot { margin: 0; padding: 24px var(--edge); background: var(--blue); color: var(--paper); }
+
 /* ---------- Phones: these rules only apply on narrow screens ---------- */
 @media (max-width: 700px) {
-  .hero-body { grid-template-columns: 1fr; gap: 8px; padding-top: 32px; }
+  .hero-body { grid-template-columns: 1fr; gap: 8px; padding-top: 20px; }
   .hero-text { padding-bottom: 0; }
-  main { padding-top: 88px; }
-  .search { max-width: none; }
+  .top { position: static; }
+  .top-row { flex-wrap: wrap; justify-content: space-between; }
+  .shop-name { flex: 1 1 0; }                /* shares the line with the bag */
+  main { padding-top: 116px; }
+  .search { order: 3; flex: 1 0 100%; }      /* drops to its own line */
+  .bag-button { height: 46px; padding: 0 16px; }
+  #how-to-order { scroll-margin-top: 0; }
+  .filter { grid-template-columns: 1fr; gap: 6px; }
+  /* One line you can swipe sideways, so the filters do not fill the screen. */
+  .filter div { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--edge)); padding: 3px var(--edge); scrollbar-width: none; }
   .grid { grid-template-columns: 1fr 1fr; gap: 28px 14px; }
   .media { border-radius: 14px; }
   .card-top { flex-direction: column; }
@@ -264,6 +367,6 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero img, .drift, .belt-row { animation: none; }
+  .hero img, .drift, .belt-row, #bag[open] { animation: none; }
   .belt { overflow-x: auto; }
 }
