@@ -133,21 +133,8 @@
 #pieces .empty { grid-column: 1 / -1; font-size: 1.2rem; }
 #filters { margin-top: 24px; }
 
-/* ---------- Footer ---------- */
 #how-to-order { padding-bottom: 64px; }
-.site-foot { display: block; margin: 0; padding: 56px var(--edge) 92px; background: var(--ink); color: var(--paper); font-weight: 400; }
-.site-foot :focus-visible { outline-color: var(--sun); }
-.foot-columns { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1fr; gap: 36px 28px; }
-.foot-name { margin-bottom: 8px; font: 800 1.2rem/1.1 "Anybody", "Arial Black", sans-serif; font-stretch: 125%; }
-.site-foot h2 { margin-bottom: 6px; color: var(--sun); font: 700 1rem "Figtree", sans-serif; }
-.site-foot nav a { display: block; width: fit-content; padding: 8px 0; text-decoration: none; }
-.site-foot a:hover { text-decoration: underline; }
-.foot-rules { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 48px; margin-top: 40px; }
-.foot-rules p { max-width: 44ch; }
-.pay { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
-.pay li { padding: 6px 14px; border-radius: 8px; background: var(--paper); color: var(--ink); font-weight: 700; }
-.foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 0.3); }
-.foot-end a { padding: 10px 0; }
+.site-foot { padding-bottom: 92px; }   /* room for the chat button */
 
 /* The chat button in the corner. The footer leaves room for it at the bottom. */
 .chat {
@@ -185,7 +172,6 @@
   #rail::before { left: 0; right: 0; border-radius: 0; }
   #rail-track { padding-inline: 19vw; justify-content: flex-start; } /* lets the first and last reach the middle */
   main { padding-top: 56px; }
-  .foot-columns { grid-template-columns: 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,10 +1,7 @@
 // The thrift page. SHOP comes from products.js, chatLink from bag.js.
 
 document.getElementById("shop-name").textContent = SHOP.name;
-document.getElementById("shop-whatsapp").href = `https://wa.me/${SHOP.whatsapp}`;
 document.getElementById("chat").href = chatLink("Hi! I have a question about your thrift: ");
-document.getElementById("foot-name").textContent = SHOP.name;
-document.getElementById("foot-year").textContent = `© ${new Date().getFullYear()} ${SHOP.name}`;
 
 const box = document.getElementById("pieces");
 const mould = document.getElementById("piece");

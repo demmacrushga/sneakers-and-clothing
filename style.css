@@ -344,7 +344,18 @@ footer {
   font-weight: 600;
 }
 
-.shop-foot { margin: 0; padding: 24px var(--edge); background: var(--blue); color: var(--paper); }
+/* ---------- Footer ---------- */
+.site-foot { display: block; margin: 0; padding: 56px var(--edge) 28px; background: var(--ink); color: var(--paper); font-weight: 400; }
+.site-foot :focus-visible { outline-color: var(--sun); }
+.foot-columns { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1fr; gap: 36px 28px; }
+.foot-name { margin-bottom: 8px; font: 800 1.2rem/1.1 "Anybody", "Arial Black", sans-serif; font-stretch: 125%; }
+.site-foot h2 { margin-bottom: 6px; color: var(--sun); font: 700 1rem "Figtree", sans-serif; }
+.site-foot nav a { display: block; width: fit-content; padding: 8px 0; text-decoration: none; }
+.site-foot a:hover { text-decoration: underline; }
+.foot-rules { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 48px; margin-top: 40px; }
+.foot-rules p { max-width: 44ch; }
+.foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 0.3); }
+.foot-end a { padding: 10px 0; }
 
 /* ---------- Phones: these rules only apply on narrow screens ---------- */
 @media (max-width: 700px) {
@@ -363,6 +374,7 @@ footer {
   .grid { grid-template-columns: 1fr 1fr; gap: 28px 14px; }
   .media { border-radius: 14px; }
   .card-top { flex-direction: column; }
+  .foot-columns { grid-template-columns: 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
