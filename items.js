@@ -28,7 +28,13 @@ const THRIFT_PIECES = (typeof THRIFT === "undefined" ? [] : THRIFT)
 const ALL_ITEMS = [...THRIFT_PIECES, ...PRODUCTS];
 
 // "Size L", or just "One size" for scarves and belts.
-const sizeText = (item, word = "Size") => (item.size === "One size" ? "One size" : `${word} ${item.size}`);
+function sizeText(item, word = "Size") {
+  if (item.size === "Ask") return word === "Size" ? "Ask me the size" : "size to confirm";
+  return item.size === "One size" ? "One size" : `${word} ${item.size}`;
+}
+
+// A cut-out has no background. style.css shows it whole instead of cropping it.
+const isCutout = (photo) => /\.(png|webp)$/i.test(photo);
 
 const photoPath = (item) => (item.folder || "images/") + encodeURIComponent(item.photo);
 

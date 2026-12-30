@@ -54,8 +54,11 @@
   animation: none;
 }
 /* A normal photo hangs under a drawn hanger. */
-.print svg { position: absolute; top: 3%; left: 20%; width: 60%; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.print svg, .laid svg, .hooked svg { position: absolute; top: 3%; left: 20%; width: 60%; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .hero .print img, .print img { position: absolute; top: 22%; left: 19%; width: 62%; height: 68%; object-fit: cover; object-position: center; border-radius: 14px; }
+/* A cut-out hangs under the drawn hanger, or under just the hook if its hanger is in the photo. */
+.hero .laid img, .laid img { position: absolute; top: 20%; left: 12%; width: 76%; height: 70%; }
+.hero .hooked img, .hooked img { position: absolute; top: 15%; left: 9%; width: 82%; height: 75%; }
 
 /* The turn. perspective() makes the far side look smaller, so a flat picture looks 3D. */
 #rail .hung { transform: perspective(800px) rotateY(36deg); transform-origin: 50% 7.5%; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }

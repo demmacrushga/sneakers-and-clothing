@@ -127,6 +127,7 @@ button { font: 700 1rem "Figtree", sans-serif; color: inherit; cursor: pointer; 
 #bag-list li { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
 #bag-list div { flex: 1; }
 #bag-list img { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; }
+#bag-list img[src$=".webp"] { object-fit: contain; }   /* cut-outs: show the whole piece */
 #bag-list input {
   width: 72px;
   height: 40px;
@@ -241,6 +242,9 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
   aspect-ratio: 1;               /* always square */
   object-fit: cover;             /* crop to fill the square, never stretch */
 }
+/* Cut-outs have no background, so show the whole piece on a soft stone square. */
+.card img.cutout { box-sizing: border-box; padding: 6%; object-fit: contain; }
+.media:has(.cutout) { background: color-mix(in srgb, var(--sun) 35%, white); }
 /* Real photos get a slow camera move. (The drawings already move by themselves.) */
 .drift { animation: drift 9s ease-in-out infinite alternate; }
 @keyframes drift {

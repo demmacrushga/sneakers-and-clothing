@@ -53,7 +53,8 @@ function makeCard(item) {
   const photo = card.querySelector("img");
   photo.src = photoPath(item);
   photo.alt = item.name;
-  if (!item.photo.endsWith(".svg")) photo.className = "drift";
+  if (isCutout(item.photo)) photo.className = "cutout"; // from items.js
+  else if (!item.photo.endsWith(".svg")) photo.className = "drift";
 
   if (item.video) {
     const clip = document.createElement("video");
@@ -108,7 +109,7 @@ function showPreview(box) {
 const FILTERS = [
   { title: "Type", read: (item) => [item.brand] },
   { title: "Colour", read: (item) => (item.colours || "").split(",").map((c) => c.trim()).filter(Boolean) },
-  { title: "Size", read: (item) => (item.size ? [item.size] : []) },
+  { title: "Size", read: (item) => (item.size && item.size !== "Ask" ? [item.size] : []) },
 ];
 // What is picked in each row, for example { Type: "Thrift", Size: "L" }.
 let picked = {};

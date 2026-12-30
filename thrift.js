@@ -27,7 +27,8 @@ function makePiece(piece) {
   const photo = card.querySelector("img");
   photo.src = photoPath(piece);
   photo.alt = piece.name;
-  if (!piece.photo.endsWith(".svg")) photo.className = "drift"; // slow zoom for real photos
+  if (isCutout(piece.photo)) photo.className = "cutout";
+  else if (!piece.photo.endsWith(".svg")) photo.className = "drift"; // slow zoom for normal photos
 
   if (isNew(piece)) {
     const tag = document.createElement("span");
@@ -62,7 +63,10 @@ function makeFilters() {
     const counts = {};
     // Every group shows, even at 0, so people can see what you sell.
     if (field === "kind") for (const kind of KINDS) counts[kind] = 0;
-    for (const piece of available) counts[piece[field]] = (counts[piece[field]] || 0) + 1;
+    for (const piece of available) {
+      if (piece[field] === "Ask") continue; // no button for a size you have not checked
+      counts[piece[field]] = (counts[piece[field]] || 0) + 1;
+    }
     if (Object.keys(counts).length < 2) continue; // one choice is no choice
 
     const row = document.createElement("div");

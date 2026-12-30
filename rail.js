@@ -11,16 +11,18 @@ const DRAWINGS = ["top-stripe.svg", "hoodie-moss.svg", "jorts-denim.svg", "hoodi
   .map((photo) => ({ photo, folder: "images/thrift/" }));
 const onRail = available.length > 0 ? available.slice(0, 12) : DRAWINGS;
 
-// 1. Hang one picture. A cut-out (png, webp, svg) already shows its own hanger.
-//    A normal photo (jpg) gets a hanger drawn above it.
+// 1. Hang one picture. The drawings already show their own hanger.
+//    hangs: true means the hanger is in the photo, so we only draw the metal hook.
+//    Everything else gets a whole hanger drawn above it.
 const HANGER = `<svg viewBox="0 0 200 70" aria-hidden="true"><path d="M100 48V34c0-6 11-8 11-17 0-10-17-11-19-2M100 47L34 68H166Z"/></svg>`;
+const HOOK = `<svg viewBox="0 0 200 70" aria-hidden="true"><path d="M100 48V34c0-6 11-8 11-17 0-10-17-11-19-2"/></svg>`;
 
 function hang(item, photo, alt) {
   const hung = document.createElement("span");
   hung.className = "hung";
-  if (!/\.(svg|png|webp)$/i.test(photo)) {
-    hung.classList.add("print");
-    hung.innerHTML = HANGER;
+  if (!photo.endsWith(".svg")) {
+    hung.classList.add(item.hangs ? "hooked" : isCutout(photo) ? "laid" : "print");
+    hung.innerHTML = item.hangs ? HOOK : HANGER;
   }
   const picture = document.createElement("img");
   picture.src = photoPath({ ...item, photo });
