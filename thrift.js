@@ -19,7 +19,7 @@ function isNew(piece) {
 
 // The WhatsApp link for one piece. rail.js uses it too.
 const askLink = (piece) =>
-  chatLink(`Hi! Is this thrift piece still available? ${piece.name}, size ${piece.size}, ${SHOP.currency} ${piece.price}`);
+  chatLink(`Hi! Is this thrift piece still available? ${piece.name}, ${sizeText(piece, "size")}, ${SHOP.currency} ${piece.price}`);
 
 // 1. Copy the mould and fill it in for one piece.
 function makePiece(piece) {
@@ -40,7 +40,7 @@ function makePiece(piece) {
   card.querySelector("h3").textContent = piece.name;
   card.querySelector(".price").textContent = price;
   card.querySelector(".details").textContent = [
-    `Size ${piece.size}`,
+    sizeText(piece),
     piece.measures,
     piece.flaw && `Flaw: ${piece.flaw}`,
   ].filter(Boolean).join("\n"); // \n starts a new line
@@ -55,11 +55,13 @@ function makePiece(piece) {
 
 // 2. Filter buttons with counts, the same as on the whole shop page.
 const FILTERS = { Type: "kind", Size: "size" };
-const picked = {}; // for example { kind: "Hoodie", size: "L" }
+const picked = {}; // for example { kind: "Hoodies", size: "L" }
 
 function makeFilters() {
   for (const [title, field] of Object.entries(FILTERS)) {
     const counts = {};
+    // Every group shows, even at 0, so people can see what you sell.
+    if (field === "kind") for (const kind of KINDS) counts[kind] = 0;
     for (const piece of available) counts[piece[field]] = (counts[piece[field]] || 0) + 1;
     if (Object.keys(counts).length < 2) continue; // one choice is no choice
 
@@ -91,30 +93,57 @@ function makeFilters() {
   }
 }
 
-// 3. Draw the pieces.
+// 3. Draw the pieces, one group after another.
 function show() {
   const found = available.filter((piece) => fitsSearch(piece, searchBox.value) &&
     Object.values(FILTERS).every((field) => !picked[field] || piece[field] === picked[field]));
-  if (available.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "empty";
-    empty.textContent = "The rail is empty right now. New pieces go up at the next drop.";
-    box.replaceChildren(empty);
-    return;
-  }
   addButtons.clear(); // forget the buttons from the last drawing
-  box.replaceChildren(...found.map(makePiece));
+  box.replaceChildren();
+
+  // Your groups in order, then any kind that is not in the list.
+  const groups = new Set([...KINDS, ...found.map((piece) => piece.kind)]);
+  for (const kind of groups) {
+    const pieces = found.filter((piece) => piece.kind === kind);
+    if (pieces.length === 0) continue; // no empty headings
+    const group = document.createElement("section");
+    group.className = "brand-group";
+    const heading = document.createElement("h2");
+    heading.textContent = kind;
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    grid.append(...pieces.map(makePiece));
+    group.append(heading, grid);
+    box.append(group);
+  }
   markButtons();
+
   const count = document.getElementById("count");
-  count.textContent = found.length === 0
-    ? "No thrift piece matches. "
-    : `${found.length} ${found.length === 1 ? "piece" : "pieces"}`;
-  if (found.length === 0 && searchBox.value.trim()) {
-    const link = document.createElement("a");
+  count.textContent = found.length === 0 ? "" : `${found.length} ${found.length === 1 ? "piece" : "pieces"}`;
+  if (found.length === 0) box.append(emptyMessage());
+}
+
+// What to say when there is nothing to show.
+function emptyMessage() {
+  const message = document.createElement("p");
+  message.className = "empty";
+  const link = document.createElement("a");
+  if (searchBox.value.trim()) {
+    message.textContent = "No thrift piece matches. ";
     link.href = "shop.html?q=" + encodeURIComponent(searchBox.value.trim());
     link.textContent = "Search the whole shop";
-    count.append(link);
+  } else if (picked.kind) {
+    const kind = picked.kind.toLowerCase();
+    message.textContent = `No ${kind}${picked.size ? " in that size" : ""} right now. `;
+    link.href = chatLink(`Hi! I'm looking for ${kind}. My size and budget: `);
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Ask me to look out for some";
+  } else {
+    message.textContent = "The rail is empty right now. New pieces go up at the next drop.";
+    return message;
   }
+  message.append(link);
+  return message;
 }
 
 makeFilters();

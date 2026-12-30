@@ -25,7 +25,7 @@ const brands = [...new Set(forSale.map((item) => item.brand))];
 function whatsappLink(item) {
   // A thrift piece has one size, so ask if it is still there instead of asking a size.
   const message = item.size
-    ? `Hi! Is this still available? ${item.name}, size ${item.size} (${SHOP.currency} ${item.price})`
+    ? `Hi! Is this still available? ${item.name}, ${sizeText(item, "size")} (${SHOP.currency} ${item.price})`
     : `Hi! I'd like to order: ${item.name} (${SHOP.currency} ${item.price}). My size is: `;
   return chatLink(message);
 }
@@ -78,7 +78,7 @@ function makeCard(item) {
   card.querySelector(".price").textContent = `${SHOP.currency} ${item.price}`;
 
   // Keep only the details this item really has, then join them with a comma.
-  const details = [item.size && `Size ${item.size}`, item.colours, item.boxed && "with box",
+  const details = [item.size && sizeText(item), item.colours, item.boxed && "with box",
     item.measures, item.flaw && `Flaw: ${item.flaw}`].filter(Boolean);
   card.querySelector(".details").textContent = details.join(", ");
 

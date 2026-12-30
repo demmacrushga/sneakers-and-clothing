@@ -2,9 +2,9 @@
 
 /* The site's colours, named once. Change one here and it changes everywhere. */
 :root {
-  --sun: #ffc21a;
-  --ink: #17142b;
-  --blue: #2f4be0;
+  --sun: #e8e6e1;
+  --ink: #232227;
+  --blue: #3558c8;
   --paper: #ffffff;
   --muted: #5b5870;
   /* Space at the sides. It grows on very wide screens so the content stays 1300px. */
@@ -112,7 +112,7 @@ button { font: 700 1rem "Figtree", sans-serif; color: inherit; cursor: pointer; 
   background: var(--paper);
   color: var(--ink);
 }
-#bag::backdrop { background: rgb(23 20 43 / 0.6); }
+#bag::backdrop { background: rgb(35 34 39 / 0.6); }
 #bag[open] { animation: slide-in 0.25s ease-out; }
 @keyframes slide-in { from { transform: translateX(60px); opacity: 0; } }
 .bag-head { display: flex; justify-content: space-between; align-items: center; }
@@ -210,7 +210,7 @@ main.shop { padding-top: 48px; }
   background: none;
   white-space: nowrap;
 }
-.filter button:hover { background: #ffedb8; }
+.filter button:hover { background: #f3f2ef; }
 .filter button span { margin-left: 4px; color: var(--muted); font-weight: 400; }
 .filter button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .filter button[aria-pressed="true"] span { color: inherit; }

@@ -39,7 +39,7 @@ for (const item of onRail) {
     const name = document.createElement("b");
     name.textContent = item.name;
     const facts = document.createElement("span");
-    facts.textContent = `Size ${item.size}, ${SHOP.currency} ${item.price}`;
+    facts.textContent = `${sizeText(item)}, ${SHOP.currency} ${item.price}`;
     button.append(name, facts);
     button.addEventListener("click", () => openLook(item));
     place.append(button);
@@ -89,7 +89,7 @@ function openLook(item) {
     [item.measures, item.flaw && `Flaw: ${item.flaw}`].filter(Boolean).join("\n");
 
   // Paper tags hanging beside the piece.
-  const tags = [`Size ${item.size}`, `${SHOP.currency} ${item.price}`];
+  const tags = [sizeText(item), `${SHOP.currency} ${item.price}`];
   document.getElementById("look-tags").replaceChildren(...tags.map((words) => {
     const tag = document.createElement("li");
     tag.textContent = words;

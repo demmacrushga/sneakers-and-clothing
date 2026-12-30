@@ -3,13 +3,32 @@
 
 // If thrift-items.js has a typing mistake, THRIFT will not exist. An empty list
 // keeps the rest of the site working until you fix it.
+const KINDS = typeof THRIFT_KINDS === "undefined" ? [] : THRIFT_KINDS;
+
+// Finds the right group even if you type "polo", "JEANS" or "scarf".
+const simple = (word) => word.trim().toLowerCase().replace(/rves$/, "rf").replace(/s$/, "");
+function groupOf(kind = "Other") {
+  // "Joggers / Sweatpants" can be found by either word.
+  const group = KINDS.find((one) => [one, ...one.split("/")].some((word) => simple(word) === simple(kind)));
+  return group || kind; // a kind that is not in the list still gets its own group
+}
+
 const THRIFT_PIECES = (typeof THRIFT === "undefined" ? [] : THRIFT)
-  // { ...piece } copies a piece, then we add two more facts to the copy.
-  .map((piece) => ({ ...piece, brand: "Thrift", folder: "images/thrift/" }))
+  // { ...piece } copies a piece, then we add or tidy a few facts in the copy.
+  .map((piece) => ({
+    ...piece,
+    kind: groupOf(piece.kind),
+    size: String(piece.size || "One size"),
+    brand: "Thrift",
+    folder: "images/thrift/",
+  }))
   // Newest first. Dates written YEAR-MONTH-DAY sort correctly as plain text.
   .sort((a, b) => (b.added || "").localeCompare(a.added || ""));
 
 const ALL_ITEMS = [...THRIFT_PIECES, ...PRODUCTS];
+
+// "Size L", or just "One size" for scarves and belts.
+const sizeText = (item, word = "Size") => (item.size === "One size" ? "One size" : `${word} ${item.size}`);
 
 const photoPath = (item) => (item.folder || "images/") + encodeURIComponent(item.photo);
 

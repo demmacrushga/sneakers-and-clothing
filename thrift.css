@@ -130,7 +130,7 @@
 /* ---------- Pieces ---------- */
 .card .media { background: color-mix(in srgb, var(--sun) 35%, white); }
 .details { white-space: pre-line; }         /* keeps each detail on its own line */
-#pieces .empty { grid-column: 1 / -1; font-size: 1.2rem; }
+#pieces .empty { padding-top: 24px; font-size: 1.2rem; }
 #filters { margin-top: 24px; }
 
 #how-to-order { padding-bottom: 64px; }

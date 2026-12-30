@@ -49,7 +49,7 @@ function openBag() {
 function bagMessage(total) {
   const lines = bag.map((line, i) => {
     const item = findItem(line);
-    return `${i + 1}. ${item.name}, size ${line.size || "not chosen yet"}, ${SHOP.currency} ${item.price}`;
+    return `${i + 1}. ${item.name}, ${item.size ? sizeText(item, "size") : `size ${line.size || "not chosen yet"}`}, ${SHOP.currency} ${item.price}`;
   });
   return `Hi! I'd like to order:\n${lines.join("\n")}\nTotal: ${SHOP.currency} ${total}\nAre they available?`;
 }
@@ -89,7 +89,7 @@ function drawBag() {
     words.append(name, price);
 
     if (item.size) {
-      price.textContent += `, size ${item.size}`;
+      price.textContent += `, ${sizeText(item, "size")}`;
     } else {
       // No fixed size, so let the visitor write theirs.
       const label = document.createElement("label");
