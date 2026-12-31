@@ -22,20 +22,11 @@
 
   <section class="hero">
     <div class="thrift-top">
-      <div>
-        <h1>One of each. New every week.</h1>
-        <p>Thrifted clothes, picked by hand. KNUST, Kumasi. Delivery or pickup.</p>
-      </div>
-      <div class="hero-text">
-        <div id="drop" role="timer" hidden>
-          <p id="drop-label"></p>
-          <div class="clock">
-            <p><b id="days"></b> days</p>
-            <p><b id="hours"></b> hours</p>
-            <p><b id="minutes"></b> min</p>
-            <p><b id="seconds"></b> sec</p>
-          </div>
-        </div>
+      <h1>Thrift</h1>
+      <p>One of each, picked by hand.</p>
+      <div id="drop" role="timer" hidden>
+        <p id="drop-label"></p>
+        <p class="clock"><b id="days"></b>d <b id="hours"></b>h <b id="minutes"></b>m <b id="seconds"></b>s</p>
       </div>
     </div>
 
@@ -47,24 +38,37 @@
     </div>
   </section>
 
-  <!-- The close-up. It stays hidden until you tap a piece on the rail. -->
+  <!-- One piece in full. rail.js opens it when the address ends in #the-piece. -->
   <dialog id="look" aria-labelledby="look-name">
     <button id="look-close" type="button">Close</button>
-    <ul id="look-tags"></ul>
     <div id="look-stage"></div>
-    <h2 id="look-name"></h2>
-    <p id="look-details"></p>
-    <div id="look-sides"><button type="button">Front</button><button type="button">Back</button></div>
-    <div id="look-actions"></div>
+    <div id="look-words">
+      <h2 id="look-name"></h2>
+      <p id="look-price"></p>
+      <dl id="look-facts"></dl>
+      <div id="look-sides"><button type="button">Front</button><button type="button">Back</button></div>
+      <div id="look-actions"></div>
+      <p class="note">There is only one. The first person to pay gets it, and there are no returns.</p>
+    </div>
   </dialog>
 
+  <!-- The bar of types. It stays on screen while you scroll. -->
+  <div id="bar">
+    <div id="types" role="group" aria-label="Type"></div>
+  </div>
+
   <main>
-    <h2>In stock now</h2>
-    <p class="note">There is only one of each piece, so message me early.</p>
-    <div id="filters"></div>
-    <div class="result"><p id="count" role="status"></p></div>
+    <div class="menus">
+      <p id="count" role="status"></p>
+      <select id="size" aria-label="Size" hidden></select>
+      <select id="sort" aria-label="Sort by">
+        <option value="">Sort by type</option>
+        <option value="low">Price, low to high</option>
+        <option value="high">Price, high to low</option>
+      </select>
+    </div>
     <!-- thrift.js builds the pieces from thrift-items.js -->
-    <div id="pieces"></div>
+    <div class="tiles" id="pieces"></div>
   </main>
 
   <section id="sold">
@@ -77,7 +81,7 @@
   <section id="how-to-order">
     <h2>How thrift works</h2>
     <ol>
-      <li><h3>Ask for the piece</h3><p>Tap “Order on WhatsApp” under it. The first person to pay gets it.</p></li>
+      <li><h3>Ask for the piece</h3><p>Tap it, then “Order on WhatsApp”. The first person to pay gets it.</p></li>
       <li><h3>Check the fit</h3><p>Thrift sizes vary, so compare the measurements with something you own. There are no returns.</p></li>
       <li><h3>Make your payment</h3><p>Pay once I have confirmed the piece is still here.</p></li>
       <li><h3>Send your delivery details</h3><p>Your name, phone number and where to deliver, or say you'll pick up.</p></li>
@@ -90,22 +94,12 @@
     Chat
   </a>
 
-  <!-- A mould for one piece, using the same card style as the shop. -->
-  <template id="piece">
-    <article class="card">
-      <div class="media"><img alt="" width="600" height="600"></div>
-      <div class="card-top"><h3></h3><p class="price"></p></div>
-      <p class="details"></p>
-      <button class="add" type="button">Add to bag</button>
-      <a class="ask" target="_blank" rel="noopener">Order on WhatsApp</a>
-    </article>
-  </template>
-
   <script src="products.js"></script>
   <script src="foot.js"></script>
   <script src="thrift-items.js"></script>
   <script src="items.js"></script>
   <script src="bag.js"></script>
+  <script src="tile.js"></script>
   <script src="thrift.js"></script>
   <script src="rail.js"></script>
 </body>

@@ -14,6 +14,7 @@ function groupOf(kind = "Other") {
 }
 
 const THRIFT_PIECES = (typeof THRIFT === "undefined" ? [] : THRIFT)
+  .filter((piece) => !piece.hide) // skip the ones you have hidden
   // { ...piece } copies a piece, then we add or tidy a few facts in the copy.
   .map((piece) => ({
     ...piece,
@@ -37,6 +38,13 @@ function sizeText(item, word = "Size") {
 const isCutout = (photo) => /\.(png|webp)$/i.test(photo);
 
 const photoPath = (item) => (item.folder || "images/") + encodeURIComponent(item.photo);
+
+// Was this added in the last 7 days? Dates are counted in milliseconds.
+function isNew(item) {
+  if (!item.added) return false;
+  const age = Date.now() - new Date(item.added + "T00:00");
+  return age >= 0 && age < 7 * 24 * 60 * 60 * 1000;
+}
 
 // Does this item fit what the visitor typed?
 function fitsSearch(item, typed) {

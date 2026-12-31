@@ -8,7 +8,6 @@ const searchBox = document.getElementById("search");
 const cardTemplate = document.getElementById("card-template");
 
 document.getElementById("shop-name").textContent = SHOP.name;
-document.getElementById("shop-whatsapp").href = `https://wa.me/${SHOP.whatsapp}`;
 
 // The whole shop page also shows and searches the thrift pieces (see items.js).
 const items = document.getElementById("catalogue") ? ALL_ITEMS : PRODUCTS;
@@ -28,13 +27,6 @@ function whatsappLink(item) {
     ? `Hi! Is this still available? ${item.name}, ${sizeText(item, "size")} (${SHOP.currency} ${item.price})`
     : `Hi! I'd like to order: ${item.name} (${SHOP.currency} ${item.price}). My size is: `;
   return chatLink(message);
-}
-
-// Was this item added in the last 7 days? Dates are counted in milliseconds.
-function isNew(item) {
-  if (!item.added) return false;
-  const age = Date.now() - new Date(item.added + "T00:00");
-  return age >= 0 && age < 7 * 24 * 60 * 60 * 1000;
 }
 
 // Play a clip only while it is on screen, to save the visitor's data and battery.

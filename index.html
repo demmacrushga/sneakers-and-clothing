@@ -19,34 +19,38 @@
   <!-- Adds the top bar, the bag and the item mould. Both pages use it. -->
   <script src="parts.js"></script>
 
-  <section class="hero">
-    <div class="hero-body">
-      <div class="hero-text">
-        <h1>Pick a pair. Text me. Wear it.</h1>
-        <p>Sneakers, plus thrifted clothes that change every week. KNUST, Kumasi. Delivery or pickup.</p>
-        <!-- script.js counts down to SHOP.dropDay and SHOP.dropTime -->
-        <div id="drop" role="timer" hidden>
-          <p id="drop-label"></p>
-          <div class="clock">
-            <p><b id="days"></b> days</p>
-            <p><b id="hours"></b> hours</p>
-            <p><b id="minutes"></b> min</p>
-            <p><b id="seconds"></b> sec</p>
-          </div>
-        </div>
-      </div>
-      <img src="images/hero.svg" alt="Pink and blue running sneaker" width="560" height="300">
+  <section class="hero home-hero">
+    <h1>One of each. <br>New every week.</h1>
+    <div class="hero-side">
+      <p>Thrifted clothes picked by hand, plus sneakers. KNUST, Kumasi. Delivery or pickup.</p>
+      <a class="order" href="thrift.html">Shop thrift</a>
     </div>
+    <!-- home.js stands five pieces here. -->
+    <div id="line-up"></div>
+  </section>
+
+  <!-- script.js counts down to SHOP.dropDay and SHOP.dropTime -->
+  <div id="drop" role="timer" hidden>
+    <p id="drop-label"></p>
+    <p class="clock"><b id="days"></b>d <b id="hours"></b>h <b id="minutes"></b>m <b id="seconds"></b>s</p>
+  </div>
+
+  <section class="band" id="thrift-new">
+    <div class="row-head">
+      <h2>On the rail</h2>
+      <a href="thrift.html">All thrift</a>
+    </div>
+    <div class="tiles" id="just-in"></div>
+    <ul id="kinds" aria-label="Thrift by type"></ul>
   </section>
 
   <main>
     <div class="row-head">
-      <h2>In stock now</h2>
+      <h2>Sneakers</h2>
       <a href="shop.html">The whole shop</a>
     </div>
     <!-- script.js puts a few items from each type here. -->
     <div class="grid" id="preview"></div>
-    <a class="order whole-shop" href="shop.html">See the whole shop</a>
   </main>
 
   <!-- Items marked sold: true in products.js end up here. Hidden if there are none. -->
@@ -77,17 +81,16 @@
         <p>Your name, phone number and where to deliver, or say you'll pick up.</p>
       </li>
     </ol>
-    <footer>
-      <a id="shop-whatsapp">Message me on WhatsApp</a>
-      <p>Snap @edithnot_edit, @heyedithhhh</p>
-    </footer>
   </section>
 
   <!-- Order matters: the data must load before the code that uses it. -->
   <script src="products.js"></script>
+  <script src="foot.js"></script>
   <script src="thrift-items.js"></script>
   <script src="items.js"></script>
   <script src="bag.js"></script>
   <script src="script.js"></script>
+  <script src="tile.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>

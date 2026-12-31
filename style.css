@@ -6,7 +6,8 @@
   --ink: #232227;
   --blue: #3558c8;
   --paper: #ffffff;
-  --muted: #5b5870;
+  --muted: #5f5c63;
+  --tile: #f3f1ed;               /* behind the thrift photos */
   /* Space at the sides. It grows on very wide screens so the content stays 1300px. */
   --edge: max(18px, 4vw, (100vw - 1300px) / 2);
 }
@@ -34,19 +35,22 @@ h3 { font-size: 1.05rem; line-height: 1.3; }
 a { color: inherit; text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-/* ---------- Top bar: name, search, bag ---------- */
+/* ---------- Top bar: name, links, search, bag ---------- */
 .top {
   position: sticky;              /* stays at the top while you scroll */
   top: 0;
-  z-index: 2;                    /* stays in front of the pictures */
-  padding: 18px var(--edge) 12px;
-  background: var(--sun);
+  z-index: 3;                    /* stays in front of the pictures */
+  display: flex;
+  align-items: center;
+  gap: 8px 32px;
+  height: 72px;
+  padding: 0 var(--edge);
+  background: var(--paper);
 }
-.top-row { display: flex; align-items: center; gap: 14px 32px; }
-.shop-name { font-size: 1.1rem; text-decoration: none; }
+.shop-name { font-size: 1.1rem; text-decoration: none; white-space: nowrap; }
 .top svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   flex: none;
   fill: none;
   stroke: currentColor;
@@ -54,51 +58,35 @@ a { color: inherit; text-underline-offset: 4px; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.top nav { display: flex; gap: 24px; }
+.top nav a { padding: 10px 0; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+button { font: 700 1rem "Figtree", sans-serif; color: inherit; cursor: pointer; }
 .search {
   display: flex;
-  flex: 1;                       /* takes all the space that is left */
+  flex: 0 1 320px;
   align-items: center;
-  gap: 10px;
-  padding: 5px 5px 5px 18px;
-  border-radius: 999px;          /* a huge radius makes a pill */
-  background: var(--paper);
+  min-width: 0;
+  margin-left: auto;             /* pushes the search and bag to the right */
+  border-radius: 10px;
+  background: var(--tile);
 }
-.search:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+.search:focus-within { outline: 2px solid var(--ink); }
+.search button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; }
 .search input {
   flex: 1;
   min-width: 0;
   height: 44px;
+  padding: 0 12px 0 0;
   border: 0;
-  outline: 0;                    /* the whole pill shows the outline instead */
+  outline: 0;                    /* the whole box shows the outline instead */
   background: none;
   color: var(--ink);
   font: 1rem "Figtree", sans-serif;   /* under 16px, iPhones zoom in when you tap */
 }
 .search input::placeholder { color: var(--muted); }
-button { font: 700 1rem "Figtree", sans-serif; color: inherit; cursor: pointer; }
-.search button {
-  height: 44px;
-  padding: 0 22px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-}
-.search button:hover { background: var(--blue); }
-.bag-button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 54px;
-  padding: 0 20px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: none;
-}
-.bag-button:hover { background: var(--paper); }
-.top nav { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 10px; }
-.top nav a { padding: 6px 0; font-weight: 600; text-decoration: none; }
-.top nav a:hover { text-decoration: underline; }
+.bag-button { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0; border: 0; background: none; white-space: nowrap; }
+.bag-button:hover { color: var(--blue); }
 
 /* ---------- The bag, sliding in from the right ---------- */
 #bag {
@@ -140,61 +128,82 @@ button { font: 700 1rem "Figtree", sans-serif; color: inherit; cursor: pointer; 
 #bag-foot { padding-top: 16px; border-top: 2px solid var(--ink); }
 #bag-foot .order { display: block; margin-bottom: 12px; }
 
-/* ---------- Yellow opening ---------- */
-.hero {
-  padding: 0 var(--edge);
-  background: var(--sun);
-}
-
-.hero-body {
-  display: grid;
-  grid-template-columns: 1fr 1.05fr;
-  align-items: center;
-  gap: 24px;
-  padding-top: 24px;
-}
+/* ---------- The opening ---------- */
+.hero { padding: 0 var(--edge); background: var(--sun); }
 h1 { font-size: clamp(2.2rem, 5vw, 4.6rem); text-wrap: balance; }
-.hero-text { padding-bottom: 56px; }
-.hero-text p { max-width: 34ch; margin-top: 20px; font-size: 1.15rem; }
-#drop { margin-top: 28px; }
-#drop-label { font-size: 1rem; font-weight: 700; }
-.hero-text .clock { display: flex; gap: 8px; margin-top: 10px; }
-.hero-text .clock p {
-  width: 76px;
-  margin: 0;
-  padding: 12px 4px 8px;
-  border-radius: 12px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.9rem;
-  text-align: center;
+
+.home-hero {
+  display: grid;
+  gap: 28px;
+  overflow: hidden;              /* cuts the clothes off at the bottom edge */
+  padding-top: 48px;
 }
-.clock b {
-  display: block;
-  color: var(--sun);
-  font: 800 1.6rem/1.1 "Anybody", "Arial Black", sans-serif;
+.home-hero h1 { font-size: clamp(2.6rem, 7.6vw, 7.4rem); line-height: 0.92; letter-spacing: -0.02em; }
+.hero-side { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; }
+.hero-side p { max-width: 46ch; font-size: 1.05rem; }
+.hero-side .order { display: inline-block; padding-inline: 26px; }
+
+/* Five pieces standing side by side, bigger than the space, so the bottom is cut off. */
+#line-up { display: flex; justify-content: space-between; align-items: start; height: clamp(240px, 29vw, 400px); }
+#line-up a { position: relative; flex: 0 1 19.5%; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+#line-up img { display: block; width: 100%; height: auto; }
+#line-up a:nth-child(even) { transform: translateY(26px); }
+#line-up a:hover, #line-up a:focus-visible { transform: translateY(-14px); }
+#line-up span { position: absolute; top: 34%; left: 50%; translate: -50% 0; padding: 6px 12px; border-radius: 8px; background: var(--paper); font-weight: 700; white-space: nowrap; opacity: 0; transition: opacity 0.2s; }
+#line-up a:hover span, #line-up a:focus-visible span { opacity: 1; }
+
+/* The countdown is one quiet line. */
+#drop { display: flex; flex-wrap: wrap; gap: 2px 14px; font-weight: 600; }
+#drop[hidden] { display: none; }
+.clock { font-variant-numeric: tabular-nums; }   /* every digit has the same width, so nothing jumps */
+body > #drop { justify-content: center; padding: 14px var(--edge); background: var(--ink); color: var(--paper); }
+
+/* ---------- Thrift tiles ---------- */
+.band { padding: 72px var(--edge) 24px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 8px; margin-top: 22px; }
+.tile { position: relative; }
+.tile a { display: block; text-decoration: none; }
+.tile-photo { position: relative; display: block; overflow: hidden; margin-bottom: 12px; background: var(--tile); aspect-ratio: 4 / 5; }
+.tile-photo img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s; }
+.tile-photo.full img { inset: 0; width: 100%; height: 100%; object-fit: cover; }   /* normal photos fill the tile */
+.tile-photo.two img + img { opacity: 0; }
+@media (hover: hover) {
+  .tile a:hover img { transform: scale(1.05); }
+  .tile a:hover .two img { opacity: 0; }
+  .tile a:hover .two img + img { opacity: 1; }
 }
-.hero img {
-  width: 100%;
-  height: auto;
-  align-self: end;
-  margin-bottom: -44px;          /* the shoe steps out of the yellow */
-  rotate: -7deg;
-  animation: step 2.8s ease-in-out infinite;
-  transform-origin: 92% 95%;     /* it turns around the toe, like a real step */
+.tile h3 { padding-right: 8px; font-size: 1rem; }
+.tile-size { color: var(--muted); }
+.tile-price { font-weight: 700; }
+.tile-new { position: absolute; top: 12px; left: 12px; font-size: 0.9rem; font-weight: 700; color: var(--blue); }
+.quick {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
 }
-/* @keyframes describes a movement: where things are at each % of the time. */
-@keyframes step {
-  0%, 55%, 100% { transform: none; }
-  20% { transform: rotate(9deg); }
-  38% { transform: translateY(-18px) rotate(-3deg); }
-}
+.quick svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.quick .tick, .quick.added .plus { display: none; }
+.quick.added .tick { display: inline; }
+.quick:hover, .quick.added { background: var(--blue); color: var(--paper); }
+
+/* The big list of types. */
+#kinds { display: flex; flex-wrap: wrap; gap: 4px 0.6em; margin: 64px 0 0; padding: 0; list-style: none; font: 800 clamp(1.8rem, 5.6vw, 5rem)/1.05 "Anybody", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -0.02em; }
+#kinds a { text-decoration: none; }
+#kinds a:hover { color: var(--blue); }
+#kinds sup { margin-left: 0.25em; font: 600 0.32em "Figtree", sans-serif; letter-spacing: 0; vertical-align: 1.1em; }
 
 /* ---------- Home page: a few items ---------- */
-main { padding: 84px var(--edge) 80px; }
+main { padding: 64px var(--edge) 80px; }
 .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; }
 .row-head a { font-weight: 700; }
-.whole-shop { display: block; max-width: 340px; margin: 48px auto 0; }
 
 /* ---------- Whole shop: filter buttons ---------- */
 main.shop { padding-top: 48px; }
@@ -315,7 +324,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
 
 /* ---------- How to order ---------- */
 #how-to-order {
-  scroll-margin-top: 110px;      /* keeps the heading clear of the top bar */
+  scroll-margin-top: 72px;       /* keeps the heading clear of the top bar */
   padding: 64px var(--edge) 28px;
   background: var(--blue);
   color: var(--paper);
@@ -361,17 +370,26 @@ footer {
 .foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 0.3); }
 .foot-end a { padding: 10px 0; }
 
+/* ---------- Tablets and phones: name and bag, then the search, then the links ---------- */
+@media (max-width: 960px) {
+  .top { position: static; flex-wrap: wrap; gap: 6px 14px; height: auto; padding-block: 10px 6px; }
+  .shop-name { flex: 1; font-size: clamp(0.9rem, 4vw, 1.1rem); }
+  .search { order: 3; flex: 1 0 100%; }
+  .top nav { order: 4; flex: 1 0 100%; }
+  #how-to-order { scroll-margin-top: 0; }
+}
+
 /* ---------- Phones: these rules only apply on narrow screens ---------- */
 @media (max-width: 700px) {
-  .hero-body { grid-template-columns: 1fr; gap: 8px; padding-top: 20px; }
-  .hero-text { padding-bottom: 0; }
-  .top { position: static; }
-  .top-row { flex-wrap: wrap; justify-content: space-between; }
-  .shop-name { flex: 1 1 0; }                /* shares the line with the bag */
-  main { padding-top: 116px; }
-  .search { order: 3; flex: 1 0 100%; }      /* drops to its own line */
-  .bag-button { height: 46px; padding: 0 16px; }
-  #how-to-order { scroll-margin-top: 0; }
+  main { padding-top: 48px; }
+  .home-hero { gap: 20px; padding-top: 32px; }
+  .home-hero h1 { font-size: 11.6vw; }
+  /* The line-up is wider than a phone, so it runs off the right side. Swipe it. */
+  #line-up { justify-content: start; gap: 10px; height: 62vw; margin-inline: calc(-1 * var(--edge)); padding: 14px var(--edge) 0; overflow: auto hidden; scrollbar-width: none; }
+  #line-up a { flex: 0 0 44%; }
+  .band { padding-top: 48px; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 26px 6px; }
+  #kinds { margin-top: 44px; }
   .filter { grid-template-columns: 1fr; gap: 6px; }
   /* One line you can swipe sideways, so the filters do not fill the screen. */
   .filter div { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--edge)); padding: 3px var(--edge); scrollbar-width: none; }
@@ -383,6 +401,7 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero img, .drift, .belt-row, #bag[open] { animation: none; }
+  #line-up a, .tile-photo img { transition: none; }
+  .drift, .belt-row, #bag[open] { animation: none; }
   .belt { overflow-x: auto; }
 }

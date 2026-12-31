@@ -4,24 +4,21 @@
 // The top of the page: name, search, bag.
 document.body.insertAdjacentHTML("afterbegin", `
   <header class="top">
-    <div class="top-row">
-      <a class="shop-name" id="shop-name" href="index.html"></a>
-      <!-- A form with an "action" goes to that page and adds ?q=what-you-typed -->
-      <form class="search" id="search-form" action="shop.html" role="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-        <input id="search" name="q" type="search" placeholder="Item, colour or size" aria-label="Search the shop" autocomplete="off">
-        <button>Search</button>
-      </form>
-      <button class="bag-button" id="bag-button" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5zM8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg>
-        Bag <span id="bag-count">0</span>
-      </button>
-    </div>
+    <a class="shop-name" id="shop-name" href="index.html"></a>
     <nav aria-label="Main">
-      <a href="shop.html">Whole shop</a>
       <a href="thrift.html">Thrift</a>
+      <a href="shop.html">Whole shop</a>
       <a href="index.html#how-to-order">How to order</a>
     </nav>
+    <!-- A form with an "action" goes to that page and adds ?q=what-you-typed -->
+    <form class="search" id="search-form" action="shop.html" role="search">
+      <button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+      <input id="search" name="q" type="search" placeholder="Item, colour or size" aria-label="Search the shop" autocomplete="off">
+    </form>
+    <button class="bag-button" id="bag-button" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5zM8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg>
+      Bag <span id="bag-count">0</span>
+    </button>
   </header>
 
   <!-- The bag. A <dialog> stays hidden until bag.js opens it. -->
@@ -54,3 +51,8 @@ document.body.insertAdjacentHTML("afterbegin", `
     </article>
   </template>
 `);
+
+// Underline the page you are on.
+for (const link of document.querySelectorAll(".top nav a")) {
+  if (link.pathname === location.pathname && !link.hash) link.setAttribute("aria-current", "page");
+}

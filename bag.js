@@ -68,7 +68,7 @@ function drawBag() {
 
   if (bag.length === 0) {
     const empty = document.createElement("li");
-    empty.textContent = "Nothing here yet. Tap “Add to bag” under anything you like.";
+    empty.textContent = "Nothing here yet. Tap + on anything you like.";
     bagList.append(empty);
     return; // stop here, there is nothing else to draw
   }
@@ -129,9 +129,11 @@ const addButtons = new Map();
 function markButtons() {
   for (const [button, item] of addButtons) {
     const added = inBag(item);
-    button.textContent = added ? "In your bag" : "Add to bag";
+    const words = added ? "In your bag" : "Add to bag";
+    // The small round button on a tile shows a + or a tick, so it keeps its picture.
+    if (!button.classList.contains("quick")) button.textContent = words;
     button.classList.toggle("added", added);
-    button.setAttribute("aria-label", `${button.textContent}: ${item.name}`);
+    button.setAttribute("aria-label", `${words}: ${item.name}`);
   }
 }
 

@@ -3,12 +3,10 @@
 
 /* ---------- Heading and countdown ---------- */
 .hero { overflow: hidden; }
-.thrift-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; padding-top: 28px; }
-.thrift-top > div:first-child { flex: 1 1 460px; }
-.thrift-top h1 { max-width: 13ch; }
-.thrift-top h1 + p { margin-top: 16px; font-size: 1.15rem; }
-.thrift-top .hero-text { padding: 0; }
-.thrift-top #drop { margin: 0; }
+.thrift-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; padding-top: 32px; }
+.thrift-top h1 { font-size: clamp(2.6rem, 7.6vw, 7.4rem); line-height: 0.92; letter-spacing: -0.02em; }
+.thrift-top > p { font-size: 1.05rem; }
+.thrift-top #drop { margin-left: auto; }
 
 /* ---------- The rail ---------- */
 #rail {
@@ -20,12 +18,13 @@
 #rail::before {                               /* the metal bar */
   content: "";
   position: absolute;
-  top: calc(20px + var(--size) * 0.075);
+  top: calc(20px + var(--size) * 0.075 - 8px);
   left: var(--edge);
   right: var(--edge);
-  height: 8px;
-  border-radius: 8px;
-  background: var(--ink);
+  height: 22px;
+  border: solid var(--ink);                   /* the two short ends of the bar */
+  border-width: 0 3px;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 3px no-repeat;
 }
 #rail-track {
   position: relative;
@@ -58,13 +57,13 @@
 .hero .print img, .print img { position: absolute; top: 22%; left: 19%; width: 62%; height: 68%; object-fit: cover; object-position: center; border-radius: 14px; }
 /* A cut-out hangs under the drawn hanger, or under just the hook if its hanger is in the photo. */
 .hero .laid img, .laid img { position: absolute; top: 20%; left: 12%; width: 76%; height: 70%; }
-.hero .hooked img, .hooked img { position: absolute; top: 15%; left: 9%; width: 82%; height: 75%; }
+.hero .hooked img, .hooked img { position: absolute; top: 15%; left: 4%; width: 92%; height: 79%; }
 
 /* The turn. perspective() makes the far side look smaller, so a flat picture looks 3D. */
-#rail .hung { transform: perspective(800px) rotateY(36deg); transform-origin: 50% 7.5%; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
-#rail li > .hung:hover, #rail button:hover .hung, #rail button:focus-visible .hung { transform: perspective(800px) rotateY(12deg); }
+#rail .hung { transform: perspective(800px) rotateY(24deg); transform-origin: 50% 7.5%; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+#rail li > .hung:hover, #rail button:hover .hung, #rail button:focus-visible .hung { transform: perspective(800px) rotateY(4deg); }
 @media (hover: none) {                        /* phones and tablets have no pointer */
-  #rail .front .hung { transform: perspective(800px) rotateY(12deg); }
+  #rail .front .hung { transform: perspective(800px) rotateY(4deg); }
 }
 
 .arrow {
@@ -86,55 +85,59 @@
 .arrow.back { left: max(12px, calc(var(--edge) - 24px)); }
 .arrow.next { right: max(12px, calc(var(--edge) - 24px)); }
 
-/* ---------- The close-up ---------- */
-#look {
-  --size: min(52dvh, 86vw, 480px);
-  width: 100%;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  padding: 20px var(--edge) 28px;
-  border: 0;
-  background: color-mix(in srgb, var(--sun) 84%, transparent);
-  backdrop-filter: blur(12px);                /* the page behind goes out of focus */
-  color: var(--ink);
-  text-align: center;
+/* ---------- The bar of types ---------- */
+#bar {
+  position: sticky;
+  z-index: 2;
+  top: 72px;                                  /* just under the top bar */
+  padding: 8px 0 4px;
+  background: var(--paper);
 }
-#look::backdrop { background: none; }
-#look-close { position: absolute; z-index: 1; top: 18px; right: var(--edge); height: 46px; padding: 0 20px; border: 2px solid var(--ink); border-radius: 999px; background: none; }
-#look-close:hover { background: var(--paper); }
-#look-stage { display: grid; justify-items: center; }
-#look[open] #look-stage { animation: arrive 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-@keyframes arrive { from { transform: perspective(1000px) translateY(40px) rotateY(50deg) scale(0.7); opacity: 0; } }
-#look h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
-#look-details { margin-top: 8px; white-space: pre-line; }
-#look-sides { display: inline-flex; margin-top: 14px; padding: 4px; border-radius: 12px; background: var(--paper); }
-#look-sides[hidden] { display: none; }
-#look-sides button { height: 44px; padding: 0 24px; border: 0; border-radius: 9px; background: none; }
-#look-sides button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-#look-actions { display: grid; max-width: 300px; margin: 16px auto 0; }
-#look-tags { position: absolute; z-index: 1; top: 0; left: calc(50% + var(--size) * 0.5 + 24px); display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; }
-#look-tags li {
-  position: relative;
-  margin-top: 110px;
-  padding: 34px 14px 16px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: var(--sun);
-  font-weight: 700;
-  transform-origin: 50% -110px;               /* swings from the top of its string */
-  animation: swing 3s ease-in-out infinite alternate;
-}
-#look-tags li + li { margin-top: 140px; animation-delay: -1.4s; }
-#look-tags li::before { content: ""; position: absolute; bottom: calc(100% - 18px); left: calc(50% - 1px); width: 2px; height: 160px; background: var(--ink); }
-#look-tags li::after { content: ""; position: absolute; top: 12px; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--sun); }
-@keyframes swing { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+#types { display: flex; gap: 26px; padding: 0 var(--edge); overflow-x: auto; scrollbar-width: none; }
+#types button { flex: none; height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; font-weight: 600; white-space: nowrap; }
+#types button:hover { color: var(--blue); }
+#types button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+#types .none { color: var(--muted); }
+#types button:focus-visible { outline-offset: -3px; }
+#types sup { margin-left: 4px; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+.menus { display: flex; align-items: center; gap: 10px; }
+.menus select { height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: var(--tile); color: var(--ink); font: 600 1rem "Figtree", sans-serif; }
+.menus select[hidden] { display: none; }
 
-/* ---------- Pieces ---------- */
-.card .media { background: color-mix(in srgb, var(--sun) 35%, white); }
-.details { white-space: pre-line; }         /* keeps each detail on its own line */
-#pieces .empty { padding-top: 24px; font-size: 1.2rem; }
-#filters { margin-top: 24px; }
+main { padding-top: 12px; }
+#count { flex: 1; color: var(--muted); }
+#pieces { margin-top: 10px; }
+#pieces .empty { grid-column: 1 / -1; padding: 32px 0 80px; font-size: 1.2rem; }
+
+/* ---------- One piece in full ---------- */
+#look {
+  width: min(1080px, 100% - 2 * var(--edge));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+#look[open] { display: grid; grid-template-columns: 1.15fr 1fr; animation: arrive 0.3s ease-out; }
+#look::backdrop { background: rgb(35 34 39 / 0.6); }
+@keyframes arrive { from { transform: translateY(24px); opacity: 0; } }
+#look-stage { display: grid; background: var(--tile); }
+#look-stage img { width: 100%; height: min(680px, 100dvh - 48px); padding: 7%; object-fit: contain; }
+#look-words { align-self: center; padding: 64px 40px 40px; }
+#look h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); text-wrap: balance; }
+#look-price { margin-top: 12px; font-size: 1.3rem; font-weight: 700; }
+#look-facts { margin: 24px 0; }
+#look-facts div { display: grid; grid-template-columns: 130px 1fr; padding: 10px 0; border-top: 1px solid var(--sun); }
+#look-facts dt { color: var(--muted); }
+#look-facts dd { margin: 0; }
+#look-sides { display: inline-flex; margin-bottom: 20px; padding: 4px; border-radius: 12px; background: var(--tile); }
+#look-sides[hidden] { display: none; }
+#look-sides button { height: 40px; padding: 0 22px; border: 0; border-radius: 9px; background: none; }
+#look-sides button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#look-actions { display: grid; }
+#look-close { position: absolute; z-index: 1; top: 14px; right: 14px; height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--tile); }
+#look-close:hover { background: var(--sun); }
 
 #how-to-order { padding-bottom: 64px; }
 .site-foot { padding-bottom: 92px; }   /* room for the chat button */
@@ -160,24 +163,25 @@
 .chat:hover { background: var(--ink); }
 .chat svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 
-@media (max-width: 1000px) {
-  #look { --size: min(46dvh, 86vw, 480px); }
-  /* The tags sit under the close button, without strings. */
-  #look-tags { position: static; justify-content: center; margin: 56px 0 4px; }
-  #look-tags li, #look-tags li + li { margin: 0; padding: 6px 14px; animation: none; }
-  #look-tags li::before, #look-tags li::after { content: none; }
-}
+/* The top bar scrolls away on small screens, so this one sits at the very top. */
+@media (max-width: 960px) { #bar { top: 0; } }
 
 @media (max-width: 700px) {
-  .thrift-top { padding-top: 20px; }
-  .thrift-top > div:first-child { flex-basis: 100%; }
+  .thrift-top { padding-top: 24px; }
+  .thrift-top h1 { flex-basis: 100%; }
+  .thrift-top #drop { margin-left: 0; }
   #rail { --size: 62vw; padding: 0; }
-  #rail::before { left: 0; right: 0; border-radius: 0; }
+  #rail::before { left: 0; right: 0; }
   #rail-track { padding-inline: 19vw; justify-content: flex-start; } /* lets the first and last reach the middle */
-  main { padding-top: 56px; }
+
+  /* The full piece fills the phone. */
+  #look { width: 100%; height: 100dvh; max-height: none; margin: 0; }
+  #look[open] { display: block; }
+  #look-stage img { height: 52dvh; }
+  #look-words { padding: 24px var(--edge) 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   #rail .hung { transition: none; }
-  #look[open] #look-stage, #look-tags li { animation: none; }
+  #look[open] { animation: none; }
 }

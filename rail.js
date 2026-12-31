@@ -9,7 +9,11 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // These hang when there are no pieces yet. They are only decoration.
 const DRAWINGS = ["top-stripe.svg", "hoodie-moss.svg", "jorts-denim.svg", "hoodie-coral.svg", "top-plum.svg"]
   .map((photo) => ({ photo, folder: "images/thrift/" }));
-const onRail = available.length > 0 ? available.slice(0, 12) : DRAWINGS;
+// Pieces photographed on a hanger look best here, so they get the rail to themselves.
+// The others are still in the groups below. With no hanger photos, everything can hang.
+const onHangers = available.filter((piece) => piece.hangs);
+const onRail = available.length === 0 ? DRAWINGS
+  : (onHangers.length > 0 ? onHangers : available).slice(0, 12);
 
 // 1. Hang one picture. The drawings already show their own hanger.
 //    hangs: true means the hanger is in the photo, so we only draw the metal hook.
@@ -43,7 +47,7 @@ for (const item of onRail) {
     const facts = document.createElement("span");
     facts.textContent = `${sizeText(item)}, ${SHOP.currency} ${item.price}`;
     button.append(name, facts);
-    button.addEventListener("click", () => openLook(item));
+    button.addEventListener("click", () => { location.hash = slugOf(item); });
     place.append(button);
   } else {
     place.append(hang(item, item.photo, ""));
@@ -80,48 +84,48 @@ new ResizeObserver(() => {
   markFront();
 }).observe(track);
 
-// 5. The close-up.
+// 5. One piece in full. It opens whenever the address ends in #the-piece, so the
+//    phone's Back button closes it and a link to one piece works for everyone.
 let addButton = null;
 
 function openLook(item) {
   const stage = document.getElementById("look-stage");
-  stage.replaceChildren(hang(item, item.photo, item.name));
+  const picture = document.createElement("img");
+  picture.src = photoPath(item);
+  picture.alt = item.name;
+  stage.replaceChildren(picture);
   document.getElementById("look-name").textContent = item.name;
-  document.getElementById("look-details").textContent =
-    [item.measures, item.flaw && `Flaw: ${item.flaw}`].filter(Boolean).join("\n");
+  document.getElementById("look-price").textContent = `${SHOP.currency} ${item.price}`;
 
-  // Paper tags hanging beside the piece.
-  const tags = [sizeText(item), `${SHOP.currency} ${item.price}`];
-  document.getElementById("look-tags").replaceChildren(...tags.map((words) => {
-    const tag = document.createElement("li");
-    tag.textContent = words;
-    return tag;
+  // Only the facts this piece really has.
+  const facts = { Size: sizeText(item, "").trim(), Measurements: item.measures, Flaw: item.flaw, Type: item.kind };
+  if (item.size === "Ask") facts.Size = "Ask me on WhatsApp";
+  document.getElementById("look-facts").replaceChildren(...Object.entries(facts).flatMap(([label, fact]) => {
+    if (!fact) return [];
+    const row = document.createElement("div");
+    const name = document.createElement("dt");
+    name.textContent = label;
+    const words = document.createElement("dd");
+    words.textContent = fact;
+    row.append(name, words);
+    return [row];
   }));
 
   // Front and Back only show if the piece has a second photo.
   const sides = document.getElementById("look-sides");
   sides.hidden = !item.back;
-  const [frontButton, backButton] = sides.children;
-  const mark = (isBack) => {
-    frontButton.setAttribute("aria-pressed", !isBack);
-    backButton.setAttribute("aria-pressed", isBack);
+  const turn = (isBack) => {
+    picture.src = photoPath({ ...item, photo: isBack ? item.back : item.photo });
+    picture.alt = `${item.name}, ${isBack ? "back" : "front"}`;
+    sides.children[0].setAttribute("aria-pressed", !isBack);
+    sides.children[1].setAttribute("aria-pressed", isBack);
   };
-  mark(false);
-  const turnRound = async (isBack) => {
-    if ((backButton.getAttribute("aria-pressed") === "true") === isBack) return;
-    mark(isBack);
-    const old = stage.firstChild;
-    const edge = "perspective(1000px) rotateY(90deg)"; // side-on, so the swap is hidden
-    const flat = "perspective(1000px) rotateY(0deg)";
-    if (!calm) await old.animate({ transform: [flat, edge] }, 180).finished;
-    const fresh = hang(item, isBack ? item.back : item.photo, `${item.name}, ${isBack ? "back" : "front"}`);
-    stage.replaceChildren(fresh);
-    if (!calm) fresh.animate({ transform: [edge, flat] }, 180);
-  };
-  frontButton.onclick = () => turnRound(false);
-  backButton.onclick = () => turnRound(true);
+  if (item.back) turn(false);
+  sides.children[0].onclick = () => turn(false);
+  sides.children[1].onclick = () => turn(true);
 
   // A new bag button each time, so it belongs to this piece only.
+  addButtons.delete(addButton);
   addButton = document.createElement("button");
   addButton.type = "button";
   addButton.className = "add";
@@ -134,12 +138,24 @@ function openLook(item) {
   ask.textContent = "Order on WhatsApp";
   document.getElementById("look-actions").replaceChildren(addButton, ask);
   markButtons();
-  look.showModal();
+  if (!look.open) look.showModal();
+  look.scrollTop = 0;
 }
+
+function readAddress() {
+  const item = available.find((piece) => "#" + slugOf(piece) === location.hash);
+  if (item) openLook(item);
+  else if (look.open) look.close();
+}
+addEventListener("hashchange", readAddress);
+readAddress();
 
 document.getElementById("look-close").addEventListener("click", () => look.close());
 look.addEventListener("click", (event) => {
-  // A tap on the empty space around the piece closes it too.
-  if (event.target === look || event.target.id === "look-stage") look.close();
+  if (event.target === look) look.close(); // a tap outside closes it too
 });
-look.addEventListener("close", () => addButtons.delete(addButton));
+look.addEventListener("close", () => {
+  addButtons.delete(addButton);
+  // Take the piece out of the address, without moving the page.
+  history.replaceState(null, "", location.pathname + location.search);
+});

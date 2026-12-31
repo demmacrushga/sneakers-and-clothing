@@ -4,7 +4,6 @@ document.getElementById("shop-name").textContent = SHOP.name;
 document.getElementById("chat").href = chatLink("Hi! I have a question about your thrift: ");
 
 const box = document.getElementById("pieces");
-const mould = document.getElementById("piece");
 
 const searchBox = document.getElementById("search");
 
@@ -12,118 +11,74 @@ const searchBox = document.getElementById("search");
 const available = THRIFT_PIECES.filter((piece) => !piece.sold);
 const gone = THRIFT_PIECES.filter((piece) => piece.sold);
 
-function isNew(piece) {
-  const age = Date.now() - new Date(piece.added + "T00:00");
-  return age >= 0 && age < 7 * 24 * 60 * 60 * 1000; // 7 days in milliseconds
-}
-
 // The WhatsApp link for one piece. rail.js uses it too.
 const askLink = (piece) =>
   chatLink(`Hi! Is this thrift piece still available? ${piece.name}, ${sizeText(piece, "size")}, ${SHOP.currency} ${piece.price}`);
 
-// 1. Copy the mould and fill it in for one piece.
-function makePiece(piece) {
-  const card = mould.content.cloneNode(true);
-  const photo = card.querySelector("img");
-  photo.src = photoPath(piece);
-  photo.alt = piece.name;
-  if (isCutout(piece.photo)) photo.className = "cutout";
-  else if (!piece.photo.endsWith(".svg")) photo.className = "drift"; // slow zoom for normal photos
+// 1. The bar: a button for each type, then the size and sort menus.
+const typeBar = document.getElementById("types");
+const sizeMenu = document.getElementById("size");
+const sortMenu = document.getElementById("sort");
+let pickedKind = "";
 
-  if (isNew(piece)) {
-    const tag = document.createElement("span");
-    tag.className = "new";
-    tag.textContent = "New";
-    card.querySelector(".media").append(tag);
+function makeBar() {
+  const howMany = (kind) => available.filter((piece) => piece.kind === kind).length;
+  // Your groups in order, then any kind that is not in the list.
+  const kinds = [...new Set([...KINDS, ...available.map((piece) => piece.kind)])];
+  // Types you have come first. Empty ones stay at the end, so people can ask for them.
+  kinds.sort((a, b) => (howMany(a) === 0) - (howMany(b) === 0));
+
+  for (const kind of ["", ...kinds]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.kind = kind;
+    const number = document.createElement("sup");
+    number.textContent = kind ? howMany(kind) : available.length;
+    if (number.textContent === "0") button.className = "none";
+    button.append(kind || "All", number);
+    button.addEventListener("click", () => {
+      pickedKind = kind;
+      show();
+      // If the visitor is far down the page, bring them back to the first piece.
+      const top = document.querySelector("main").offsetTop - 150;
+      if (scrollY > top) scrollTo({ top });
+    });
+    typeBar.append(button);
   }
 
-  const price = `${SHOP.currency} ${piece.price}`;
-  card.querySelector("h3").textContent = piece.name;
-  card.querySelector(".price").textContent = price;
-  card.querySelector(".details").textContent = [
-    sizeText(piece),
-    piece.measures,
-    piece.flaw && `Flaw: ${piece.flaw}`,
-  ].filter(Boolean).join("\n"); // \n starts a new line
+  // The size menu waits until you have written at least two real sizes.
+  const sizes = [...new Set(available.map((piece) => piece.size))].filter((size) => size !== "Ask");
+  sizeMenu.hidden = sizes.length < 2;
+  sizeMenu.append(new Option("Any size", ""), ...sizes.map((size) => new Option(size, size)));
+  sizeMenu.addEventListener("change", show);
+  sortMenu.addEventListener("change", show);
 
-  setUpAddButton(card.querySelector(".add"), piece); // from bag.js
-
-  const ask = card.querySelector(".ask");
-  ask.href = askLink(piece);
-  ask.setAttribute("aria-label", `Order on WhatsApp: ${piece.name}`);
-  return card;
+  // thrift.html?type=Jeans opens on that type. The home page links use it.
+  const asked = new URLSearchParams(location.search).get("type");
+  if (kinds.includes(asked)) pickedKind = asked;
 }
 
-// 2. Filter buttons with counts, the same as on the whole shop page.
-const FILTERS = { Type: "kind", Size: "size" };
-const picked = {}; // for example { kind: "Hoodies", size: "L" }
-
-function makeFilters() {
-  for (const [title, field] of Object.entries(FILTERS)) {
-    const counts = {};
-    // Every group shows, even at 0, so people can see what you sell.
-    if (field === "kind") for (const kind of KINDS) counts[kind] = 0;
-    for (const piece of available) {
-      if (piece[field] === "Ask") continue; // no button for a size you have not checked
-      counts[piece[field]] = (counts[piece[field]] || 0) + 1;
-    }
-    if (Object.keys(counts).length < 2) continue; // one choice is no choice
-
-    const row = document.createElement("div");
-    row.className = "filter";
-    row.setAttribute("role", "group");
-    row.setAttribute("aria-label", title);
-    const name = document.createElement("h2");
-    name.textContent = title;
-    const buttons = document.createElement("div");
-
-    for (const [value, count] of Object.entries(counts)) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.setAttribute("aria-pressed", false);
-      const number = document.createElement("span");
-      number.textContent = count;
-      button.append(value + " ", number);
-      button.addEventListener("click", () => {
-        const letGo = picked[field] === value; // tapping again lets go
-        picked[field] = letGo ? undefined : value;
-        for (const other of buttons.children) other.setAttribute("aria-pressed", !letGo && other === button);
-        show();
-      });
-      buttons.append(button);
-    }
-    row.append(name, buttons);
-    document.getElementById("filters").append(row);
-  }
-}
-
-// 3. Draw the pieces, one group after another.
+// 2. Draw the pieces.
 function show() {
   const found = available.filter((piece) => fitsSearch(piece, searchBox.value) &&
-    Object.values(FILTERS).every((field) => !picked[field] || piece[field] === picked[field]));
-  addButtons.clear(); // forget the buttons from the last drawing
-  box.replaceChildren();
+    (!pickedKind || piece.kind === pickedKind) &&
+    (!sizeMenu.value || piece.size === sizeMenu.value));
 
-  // Your groups in order, then any kind that is not in the list.
-  const groups = new Set([...KINDS, ...found.map((piece) => piece.kind)]);
-  for (const kind of groups) {
-    const pieces = found.filter((piece) => piece.kind === kind);
-    if (pieces.length === 0) continue; // no empty headings
-    const group = document.createElement("section");
-    group.className = "brand-group";
-    const heading = document.createElement("h2");
-    heading.textContent = kind;
-    const grid = document.createElement("div");
-    grid.className = "grid";
-    grid.append(...pieces.map(makePiece));
-    group.append(heading, grid);
-    box.append(group);
+  // sort() compares two pieces at a time. Below zero means "a goes first".
+  const place = (piece) => (KINDS.includes(piece.kind) ? KINDS.indexOf(piece.kind) : KINDS.length);
+  if (sortMenu.value === "low") found.sort((a, b) => a.price - b.price);
+  else if (sortMenu.value === "high") found.sort((a, b) => b.price - a.price);
+  else found.sort((a, b) => place(a) - place(b));
+
+  for (const button of typeBar.children) {
+    button.setAttribute("aria-pressed", button.dataset.kind === pickedKind);
   }
-  markButtons();
-
-  const count = document.getElementById("count");
-  count.textContent = found.length === 0 ? "" : `${found.length} ${found.length === 1 ? "piece" : "pieces"}`;
+  addButtons.clear(); // forget the buttons from the last drawing
+  box.replaceChildren(...found.map(makeTile)); // from tile.js
   if (found.length === 0) box.append(emptyMessage());
+  markButtons();
+  document.getElementById("count").textContent =
+    found.length === 0 ? "" : `${found.length} ${found.length === 1 ? "piece" : "pieces"}`;
 }
 
 // What to say when there is nothing to show.
@@ -135,9 +90,9 @@ function emptyMessage() {
     message.textContent = "No thrift piece matches. ";
     link.href = "shop.html?q=" + encodeURIComponent(searchBox.value.trim());
     link.textContent = "Search the whole shop";
-  } else if (picked.kind) {
-    const kind = picked.kind.toLowerCase();
-    message.textContent = `No ${kind}${picked.size ? " in that size" : ""} right now. `;
+  } else if (pickedKind) {
+    const kind = pickedKind.toLowerCase();
+    message.textContent = `No ${kind}${sizeMenu.value ? " in that size" : ""} right now. `;
     link.href = chatLink(`Hi! I'm looking for ${kind}. My size and budget: `);
     link.target = "_blank";
     link.rel = "noopener";
@@ -150,7 +105,7 @@ function emptyMessage() {
   return message;
 }
 
-makeFilters();
+makeBar();
 show();
 
 // Search as you type. If the rail is empty, the search goes to the whole shop as usual.
@@ -164,7 +119,7 @@ if (available.length > 0) {
 }
 document.getElementById("ask").href = chatLink("Hi! I'm looking for a thrift piece. Item, size and budget: ");
 
-// 4. The moving row of sold pieces, the same as on the home page.
+// 3. The moving row of sold pieces, the same as on the home page.
 if (gone.length > 0) {
   document.getElementById("sold-title").textContent = "Gone already";
   document.querySelector(".belt").hidden = false;
@@ -186,7 +141,7 @@ if (gone.length > 0) {
   });
 }
 
-// 5. The countdown. Ghana uses UTC all year, so UTC functions give Ghana time.
+// 4. The countdown. Ghana uses UTC all year, so UTC functions give Ghana time.
 const WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 function nextDrop(now) {
@@ -211,7 +166,7 @@ if (WEEK.includes(SHOP.dropDay)) {
   const time = nextDrop(new Date()).toLocaleTimeString("en-US", {
     hour: "numeric", minute: "2-digit", timeZone: "UTC",
   });
-  document.getElementById("drop-label").textContent = `Next thrift drop: ${SHOP.dropDay}, ${time}`;
+  document.getElementById("drop-label").textContent = `Next drop: ${SHOP.dropDay}, ${time}`;
   document.getElementById("drop").hidden = false;
   tick();
   setInterval(tick, 1000);
